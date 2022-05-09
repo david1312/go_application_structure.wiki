@@ -5,22 +5,20 @@
 
 | Updated At | Version | By | Description | 
 | --- |--- | --- | --- |
-| 2022-05-09 | 0.1.0 | yakub.kristianto@ocbcnisp.com | Initial draft |
+| 2022-05-09 | 0.1.0 | davidbernadi13@gmail.com | Initial draft |
 
 **Notes**
 
 - Implementation may have a prefix before each endpoint described here (such as `/v1`).
-- There are 2 kinds of client. The Web Client (aka dashboard) and the Application Client (or just client for short).
 - Date are in RFC3999 format.
 
 **Audience**
 
-This document is intended as a guideline for ONe Notification developers. For clients who implement ONe Notification,
-please refer to [Draft API - For Client](Draft-API---For-Client)
+This document is intended as a guideline for Semesta Ban developers.
 
 ### Table Of Contents:
 
-- [ONe Notification - Draft API](#one-notification---draft-api)
+- [Semesta Ban - Draft API](#one-notification---draft-api)
 		- [Table Of Contents:](#table-of-contents)
 	- [A. Authentication](#a-authentication)
 		- [1. Login](#1-login)
