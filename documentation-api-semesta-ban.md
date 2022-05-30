@@ -58,6 +58,19 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 - If the requests is out of user's scope, system will respond with `403 Forbidden`
 - If the token expired please hit endpoint /auth/refresh with `Authorization: Bearer {{refresh_token}}` in HTTP Header (if still got response expired please redirect user to login page) and if success renew your token and refresh from the response
 
+`refresh token endpoint GET {{api_url}}v1/auth/refresh. response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000005",
+    "data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDUtMzBUMTI6MjI6NDYuOTM4OTc5MTA0KzA3OjAwIn0.wLDuXWLnI2vnao00WwfaUr7GxC3jpdPgDWJ51QjBFjY",
+        "expired_at": "2022-05-30T12:22:46.938979104+07:00",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDYtMDZUMDk6MjI6NDYuOTM5MDQ1ODE1KzA3OjAwIn0.jQZRZEzy0Uj2AnUrCRWzWYbL_7L34S7W-gRp02U6Q3s",
+        "refresh_token_expired": "2022-06-06T09:22:46.939045815+07:00"
+    }
+}
+```
 
 ### 3. Introspect
 
