@@ -42,6 +42,13 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [6. Request Pin Change Email](#6-request-pin-change-email)
 		- [7. Change Email](#7-change-email)
 		- [8. Verify Email](#8-verify-email)
+	- [C. Master Data Related](#b-master-data-related)
+		- [1. Merk Ban](#1-merk-ban)
+	- [D. Products Related](#b-product-related)
+		- [1. Get List Product](#1-get-list-product)
+		- [2. Get Product Detail](#2-get-product-detail)
+
+
 
 
 
