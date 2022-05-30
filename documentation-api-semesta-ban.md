@@ -37,8 +37,12 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [1. Login](#1-login)
 		- [2. Register](#2-register)
 		- [3. Get User Data](#3-get-user-data)
-		- [4. Client Detail](#4-client-detail)
-		- [5. Remove Client](#5-remove-client)
+                - [4. Change Password](#4-resend-email-verification)
+		- [5. Resend Email Verification](#5-resend-email-verification)
+		- [6. Request Pin Change Email](#6-request-pin-change-email)
+                - [7. Change Email](#7-change-email)
+                - [8. Verify Email](#8-verify-email)
+
 
 
 ## A. Authentication
@@ -136,87 +140,123 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 
 ### 3. Get User Data
 
-`GET /clients?params`
-
-```text
-- limit      number of clients returned, default 20, max 100
-- page       for pagination, default 1
-- id         for searching client by id 
-- name       for searching clients which contain given name
-```
+`GET {{url_api}}v1/users/me success response : `
 
 ```json
 {
-	"status": "ok/error",
-	"error": "error description if exists",
-	"data": {
-		"page_info": {
-			"cur_page": 1,
-			"max_page": 18,
-			"limit": 10,
-			"records": 143
-		},
-		"clients": [
-			{
-				"id": 1,
-				"name": "",
-				"callback": {
-                                    "String": "http://192.168.1.56:8123/notif_callback",
-                                    "Valid": true
-                                },
-				"active": true,
-				"created_at": "2021-02-22T18:07:11.000+07:00",
-				"updated_at": {
-                                   "Time": "2021-04-26T06:44:06.455407Z",
-                                   "Valid": true
-                                },
-			}
-		]
-	}
-}
-```
-
-### 4. Client Detail
-
-`GET /client?params`
-
-```text
-- id    client id
-```
-
-```json
-{
-	"status": "ok/error",
-	"error": "error description if exists",
-	"data": {
-            "id": 1,
-            "name": "",
-            "callback": {
-               "String": "http://192.168.1.56:8123/notif_callback",
-               "Valid": true
-            },
-           "active": true,
-           "created_at": "2021-03-24T07:20:37.920113Z",
-           "updated_at": {
-               "Time": "2021-04-26T06:44:06.455407Z",
-               "Valid": true
-           }
+    "status": "ok",
+    "request_id": "ONMac-36269/St4meRADpz-000004",
+    "data": {
+        "name": "David Bernadi",
+        "email": "davidbernadi13@gmail.com",
+        "email_verified": true,
+        "phone": "081217950269",
+        "phone_verified": true,
+        "gender": "",
+        "avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/usr/profile.png",
+        "birthdate": "1996-12-13"
     }
 }
 ```
 
-### 5. Remove Client
+### 4. Change Password
 
-`DELETE /client?params`
-
-```text
-- id client id
-```
+`POST {{url_api}}v1/users/change-password payload : `
 
 ```json
 {
-	"status": "ok/error",
-	"error": "error description if exists"
+    "new_password": "tester123",
+    "old_password": "tester456"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/m7UOANpSSo-000008",
+    "data": "success"
+}
+```
+
+### 5. Resend Email Verification
+
+`POST {{url_api}}v1/users/resend-email payload : `
+
+```json
+{
+    "email": "davidbernadi13@gmail.com"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/m7UOANpSSo-000008",
+    "data": "success"
+}
+```
+
+### 6. Request Pin Change Email
+
+`POST {{url_api}}v1/users/request-pin-email payload : `
+
+```json
+{
+    "email": "davidbernadi13@gmail.com"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/m7UOANpSSo-000010",
+    "data": "success"
+}
+```
+
+### 7. Change Email
+
+`POST {{url_api}}v1/users/change-email payload : `
+
+```json
+{
+    "old_email": "davidbernadi13@gmail.com",
+    "new_email": "mynewemail@gmail.com",
+    "code": "700111"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/m7UOANpSSo-000010",
+    "data": "success"
+}
+```
+
+### 8. Verify Email
+
+`GET {{url_api}}v1/verify?params : `
+
+```text
+- val      value of token for verification email ex : val=dummy_token_value
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/m7UOANpSSo-000010",
+    "data": "success"
 }
 ```
 
