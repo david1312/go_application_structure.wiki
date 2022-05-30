@@ -254,7 +254,8 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 
 ### 8. Verify Email
 
-`GET {{url_api}}v1/verify?params : `
+`GET {{url_api}}v1/verify?params`
+`List Param : `
 
 ```text
 - val      value of token for verification email ex : val=dummy_token_value
@@ -333,6 +334,31 @@ System uses token authentication (Bearer in HTTP Header get data from login).
             "latitude": -6.890816,
             "longitude": 108.752846,
             "gmap_url": "https://goo.gl/maps/gEqkgKohXGhU8jXv8"
+        }
+    ]
+}
+```
+
+## D. Products Related
+
+### 1. Get List Product
+
+`GET {{url_api}}v1/master-data/tire-brand params : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/EfIOZn7qZD-000002",
+    "data": [
+        {
+            "id_merk": "AHM",
+            "merk": "AHM",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/ahm.png"
+        },
+        {
+            "id_merk": "FDR",
+            "merk": "FDR",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/fdr.png"
         }
     ]
 }
