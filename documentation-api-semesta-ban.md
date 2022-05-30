@@ -16,7 +16,7 @@
 {
     "status": "error",
     "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000004",
-    "code": "error_code", //
+    "code": "error_code", 
     "error": "example error msg" // you can use this error message to inform the end user
 }
 ```
@@ -106,7 +106,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
-### 2. Register Client
+### 2. Register
 
 `POST {{url_api}}v1/register payload:`
 
