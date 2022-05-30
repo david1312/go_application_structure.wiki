@@ -5,12 +5,18 @@
 
 | Updated At | Version | By | Description | 
 | --- |--- | --- | --- |
-| 2022-05-09 | 0.1.0 | davidbernadi13@gmail.com | Initial draft |
+| 2022-05-30 | 0.1.0 | davidbernadi13@gmail.com | Initial draft |
 
 **Notes**
 
 - Implementation may have a prefix before each endpoint described here (such as `/v1`).
-- All error or negative scenario from hit the api will have same format response such as :
+- Here's all the endpoint that did not need authorization (selain yang ada disini butuh authorization header) : 
+`
+- {{api_url}}v1/login
+- {{api_url}}v1/register
+- {{api_url}}v1/verify
+`
+- All error or negative scenario from hit the api will have same format response such as : 
 
 ```json
 {
@@ -72,7 +78,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
-## B. Client Related
+## B. Customer Related
 
 ### 1. Login
 
