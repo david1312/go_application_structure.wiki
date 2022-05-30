@@ -10,7 +10,17 @@
 **Notes**
 
 - Implementation may have a prefix before each endpoint described here (such as `/v1`).
-- Date are in RFC3999 format.
+- All error or negative scenario from hit the api will have same format response such as :
+
+```json
+{
+    "status": "error",
+    "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000004",
+    "code": "error_code", //
+    "error": "example error msg" // you can use this error message to inform the end user
+}
+```
+
 
 **Audience**
 
@@ -21,42 +31,14 @@ This document is intended as a guideline for Semesta Ban developers.
 - [Semesta Ban - Draft API](#one-notification---draft-api)
 		- [Table Of Contents:](#table-of-contents)
 	- [A. Authentication](#a-authentication)
-		- [1. Login](#1-login)
-		- [2. Authorization](#2-authorization)
-		- [3. Introspect](#3-introspect)
-	- [B. Client Related](#b-client-related)
+		- [1. Authorization](#1-authorization)
+	- [B. Customer Related](#b-customer-related)
 		- [1. Create Client](#1-create-client)
 		- [2. Update Client](#2-update-client)
 		- [3. List Client](#3-list-client)
 		- [4. Client Detail](#4-client-detail)
 		- [5. Remove Client](#5-remove-client)
-	- [C. Event Related](#c-event-related)
-		- [1. Create Event](#1-create-event)
-		- [2. Update Event](#2-update-event)
-		- [3. List Event](#3-list-event)
-		- [4. Event Detail](#4-event-detail)
-		- [5. Remove Event](#5-remove-event)
-		- [6. Trigger Event](#6-trigger-event)
-		- [7. Activation Event](#7-activation-event)
-	- [D. Template Related](#d-template-related)
-		- [1. Template Types](#1-template-types)
-		- [2. Create Template](#2-create-template)
-		- [3. Update Template](#3-update-template)
-		- [4. List Template](#4-list-template)
-		- [5. Template Detail](#5-template-detail)
-		- [6. Remove Template](#6-remove-template)
-		- [7. Reorder Template Priority](#7-reorder-template-priority)
-		- [8. Update Template Approval](#8-update-template-approval)
-		- [9. Count Waiting Approval Template](#9-count-waiting-approval-template)
-	- [E. Activity Related](#e-activity-related)
-		- [1. List Activities](#1-list-activities)
-		- [2. Detail Activity](#2-detail-activity)
-		- [3. Resend Activity](#3-resend-activity)
-	- [F. Dashboard Related](#f-dashboard-related)
-		- [1. Statistics Dashboard](#1-statistics-dashboard)
-	- [G. ThirdParty Callback Handler](#g-thirdparty-callback-handler)
-		- [1. Callback Whatsapp](#1-callback-whatsapp)
-	- [H. Client Callback Payload](#h-client-callback-payload)
+
 
 ## A. Authentication
 
@@ -67,24 +49,15 @@ is expected that the Web Client will be responsible for redirecting the page to 
 Upon creating an Application Client, client-id and client-secret will be given. These credentials will be used for
 triggering an event from client.
 
-### 1. Login
+### 1. Authorization
 
-When system respond with `401 Unauthorized`, redirect to:
-
-`{{oneweb_login_url}}/#redirect_url={{redirect_url}}&client_id={{client_id}}&c_domain={{c_domain}}&c_prefix={{c_prefix}}&with_param={{with_param}}`
-
- - If login success, web login will redirect to `{{redirect_url}}` with following parameters:
- `/#access_token={{access_token}}&refresh_token={{refresh_token}}&scope={{scope}}`
-
- - If login failed, web login will display error message.
-
-### 2. Authorization
-
-System uses token authentication (Bearer in HTTP Header).
-`Authorization: Bearer {{access_token}}`
+System uses token authentication (Bearer in HTTP Header get data from login).
+`Authorization: Bearer {{token}}`
 
 - If token valid / authenticated, system will authorize the requests based on user's scope
 - If the requests is out of user's scope, system will respond with `403 Forbidden`
+- If the token expired please hit endpoint /auth/refresh with `Authorization: Bearer {{refresh_token}}` in HTTP Header (if still got response expired please redirect user to login page) and if success renew your token and refresh from the response
+
 
 ### 3. Introspect
 
