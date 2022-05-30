@@ -133,7 +133,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
-### 3. List Client
+### 3. Get User Data
 
 `GET /clients?params`
 
