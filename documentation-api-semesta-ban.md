@@ -10,12 +10,7 @@
 **Notes**
 
 - Implementation may have a prefix before each endpoint described here (such as `/v1`).
-- Here's all the endpoint that did not need authorization (selain yang ada disini butuh authorization header) : 
-`
-* {{api_url}}v1/login
-* {{api_url}}v1/register
-* {{api_url}}v1/verify
-`
+- Here's all the endpoint that did not need authorization (selain yang ada disini butuh authorization header) : {{api_url}}v1/login, {{api_url}}v1/register, {{api_url}}v1/verify
 - All error or negative scenario from hit the api will have same format response such as : 
 
 ```json
