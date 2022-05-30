@@ -33,9 +33,9 @@ This document is intended as a guideline for Semesta Ban developers.
 	- [A. Authentication](#a-authentication)
 		- [1. Authorization](#1-authorization)
 	- [B. Customer Related](#b-customer-related)
-		- [1. Create Client](#1-create-client)
-		- [2. Update Client](#2-update-client)
-		- [3. List Client](#3-list-client)
+		- [1. Login](#1-login)
+		- [2. Register](#2-register)
+		- [3. Get User Data](#3-get-user-data)
 		- [4. Client Detail](#4-client-detail)
 		- [5. Remove Client](#5-remove-client)
 
@@ -72,88 +72,64 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
-### 3. Introspect
-
-`POST {{oneweb_api_url}}/api/v1/login/introspect`
-
-```json
-{
-	"ClientId": "login-sso-api",
-	"CookiesDomain": "apps.np.ocbcnisp.com",
-	"CookiesPrefix": "one_web_sit"
-}
-```
-
-```json
-{
-	"isSuccess": true,
-	"description": "Token active.",
-	"data": {
-		"access_token": "{{token}}",
-		"status": "active",
-		"scope": "{{scope}}",
-		"user_info": "{{string_json_user_info}}"
-	}
-}
-```
-
-```json
-json_user_info
-{
-	"NIK": "xxxxx",
-	"Username": "user.name",
-	"Email": "user.name@ocbcnisp.com",
-	"Branch": "xxxxx",
-	"BranchName": "Branch Name",
-	"Group": "xxx",
-	"GroupName": "Group Name",
-}
-```
-
 ## B. Client Related
 
-### 1. Create Client
+### 1. Login
 
-`POST /client`
-
+`POST {{url_api}}v1/login payload :`
 ```json
 {
-	"name": "ONe Mobile",
-	"channel": "ONE_MOBILE",
-	"callback": "http://192.168.1.56:8123/notif_callback",
-	"active": true
+    "email": "davidbernadi13@gmail.com",
+    "password": "tester123"
+}
+```
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000001",
+    "data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDUtMzBUMTI6MDY6MzcuMTg1ODk5NDEzKzA3OjAwIn0.eTXYgq4GIw-IIxY9ydPBa0R3kKxORAFEzFf3PCCYwKs",
+        "expired_at": "2022-05-30T12:06:37.185899413+07:00",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDYtMDZUMDk6MDY6MzcuMTg2MTE5NDc0KzA3OjAwIn0.Wlb0RrUQO3aaHTCGw0DetynCmaRY622fB19_4SYMUOI",
+        "refresh_token_expired": "2022-06-06T09:06:37.186119474+07:00"
+    }
+}
+```
+`failed response example :`
+```json
+{
+    "status": "error",
+    "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000006",
+    "code": "ERR_INVALID_USER",
+    "error": "email atau password yang anda masukan salah"
 }
 ```
 
+### 2. Register Client
+
+`POST {{url_api}}v1/register payload:`
+
 ```json
 {
-	"status": "ok/error",
-	"error": "error description if exists",
-	"data": {
-		"id": 1,
-		"client_key": "xxx",
-		"client_secret": "xxx"
-	}
+    "name": "David Bernadi",
+    "email": "davidbernadi13@gmail.com",
+    "password": "tester123"
 }
 ```
 
-### 2. Update Client
-
-`PUT /client`
+`success response:`
 
 ```json
 {
-	"client_id": "1",
-	"name": "ONe Mobile",
-	"callback": "http://192.168.1.56:8123/notif_callback",
-	"active": true
-}
-```
-
-```json
-{
-	"status": "ok/error",
-	"error": "error description if exists"
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000001",
+    "data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDUtMzBUMTI6MDY6MzcuMTg1ODk5NDEzKzA3OjAwIn0.eTXYgq4GIw-IIxY9ydPBa0R3kKxORAFEzFf3PCCYwKs",
+        "expired_at": "2022-05-30T12:06:37.185899413+07:00",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDYtMDZUMDk6MDY6MzcuMTg2MTE5NDc0KzA3OjAwIn0.Wlb0RrUQO3aaHTCGw0DetynCmaRY622fB19_4SYMUOI",
+        "refresh_token_expired": "2022-06-06T09:06:37.186119474+07:00"
+    }
 }
 ```
 
