@@ -255,7 +255,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 ### 8. Verify Email
 
 `GET {{url_api}}v1/verify?params`
-`List Param : `
+`List params:`
 
 ```text
 - val      value of token for verification email ex : val=dummy_token_value
@@ -343,23 +343,56 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 
 ### 1. Get List Product
 
-`GET {{url_api}}v1/master-data/tire-brand params : `
+`GET {{url_api}}v1/products? : `
+`List params:`
+
+```text
+- name      value of the name of the product (example : name=ahm)
+- ukuran    coming soon (waiting db fixed from team product)
+- posisi    value of id posisi ban (example : posisi=1) (notes 1 = universal, 2 = depan, 3 = belakang)
+- merkban   value of id merk ban (example : merkban= irc) (notes get this value from master data merk ban)
+- merkmotor coming soon (waiting db fixed from team product)
+- minprice  minimum price of product (example : minprice=1000)
+- maxprice  maximum price of product (example : minprice=100000)
+- orderby   value of for sorting product (example : orderby=price) (notes available value for order by : price, time if value empty default name product)
+- ordertype value for sorting product ascending or descending default ascending (example : ordertype=desc) (notes available value for order by : asc, desc)
+```
+
+`success response : `
 
 ```json
 {
     "status": "ok",
-    "request_id": "ONMac-36269/EfIOZn7qZD-000002",
-    "data": [
-        {
-            "id_merk": "AHM",
-            "merk": "AHM",
-            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/ahm.png"
+    "request_id": "ONMac-36269/EfIOZn7qZD-000015",
+    "data": {
+        "info": {
+            "cur_page": 1,
+            "max_page": 1,
+            "limit": 10,
+            "total_record": 2
         },
-        {
-            "id_merk": "FDR",
-            "merk": "FDR",
-            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/fdr.png"
-        }
-    ]
+        "data": [
+            {
+                "id": 5,
+                "nama_barang": "IRC TL 4 100/90-14",
+                "disc": 0,
+                "ukuran": "100/90-14",
+                "harga_jual_final": 84000,
+                "is_wishlist": false,
+                "jenis_ban": "TUBE LESS",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+            },
+            {
+                "id": 1,
+                "nama_barang": "IRC TL 2 100/70-17",
+                "disc": 0,
+                "ukuran": "100/70 - 17",
+                "harga_jual_final": 84000,
+                "is_wishlist": false,
+                "jenis_ban": "TUBE TYPE",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+            }
+        ]
+    }
 }
 ```
