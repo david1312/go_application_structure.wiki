@@ -40,8 +40,8 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [4. Change Password](#4-resend-email-verification)
 		- [5. Resend Email Verification](#5-resend-email-verification)
 		- [6. Request Pin Change Email](#6-request-pin-change-email)
-                - [7. Change Email](#7-change-email)
-                - [8. Verify Email](#8-verify-email)
+		- [7. Change Email](#7-change-email)
+		- [8. Verify Email](#8-verify-email)
 
 
 
