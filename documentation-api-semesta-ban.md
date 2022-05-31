@@ -343,7 +343,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 
 ### 1. Get List Product
 
-`GET {{url_api}}v1/products? : `
+`GET {{url_api}}v1/products?params`
 `List params:`
 
 ```text
@@ -356,6 +356,8 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 - maxprice  maximum price of product (example : minprice=100000)
 - orderby   value of for sorting product (example : orderby=price) (notes available value for order by : price, time if value empty default name product)
 - ordertype value for sorting product ascending or descending default ascending (example : ordertype=desc) (notes available value for order by : asc, desc)
+- page      for pagination if needed (default 1)
+- limit     value of total data want to show per page (default 10)
 ```
 
 `success response : `
@@ -391,6 +393,84 @@ System uses token authentication (Bearer in HTTP Header get data from login).
                 "is_wishlist": false,
                 "jenis_ban": "TUBE TYPE",
                 "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+            }
+        ]
+    }
+}
+```
+
+### 1. Get Product Detail
+
+`GET {{url_api}}v1/products/detail?params`
+`List params:`
+
+```text
+- id      value of the name id the product (must be integer and bigger than 0 if dont want get any error value get from api get list product)
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/J9ynwqnlur-000002",
+    "data": {
+        "id": 1,
+        "nama_barang": "IRC TL 2 100/70-17",
+        "disc": 0,
+        "ukuran": "100/70 - 17",
+        "harga_jual_final": 84000,
+        "is_wishlist": false,
+        "jenis_ban": "TUBE TYPE",
+        "posisi": "BELAKANG",
+        "jenis_motor": "Bebek",
+        "total_terjual": 0,
+        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+        "image_list": [
+            {
+                "url": "product1.png",
+                "is_display": "1"
+            },
+            {
+                "url": "product2.png",
+                "is_display": "0"
+            }
+        ],
+        "product_review": [
+            {
+                "url": "Forger",
+                "avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/usr/profile.png",
+                "is_display": "2022-05-30",
+                "rating": 5,
+                "comment": "Barangnya oke banget"
+            },
+            {
+                "url": "Komang",
+                "avatar": "",
+                "is_display": "2022-05-27",
+                "rating": 4,
+                "comment": "Enak banget buat sunmorian sambil bawa laptop di tas"
+            },
+            {
+                "url": "Mr J",
+                "avatar": "",
+                "is_display": "2022-05-30",
+                "rating": 5,
+                "comment": "these all only dummy comment"
+            }
+        ],
+        "kompatibilitas": [
+            {
+                "url": "Honda Vario 125x",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/vario125x.png"
+            },
+            {
+                "url": "Yamaha Nmax ABS",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/nmaxabs.png"
+            },
+            {
+                "url": "Honda Beat 125",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/hondabeat125.png"
             }
         ]
     }
