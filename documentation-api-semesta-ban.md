@@ -44,7 +44,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [6. Request Pin Change Email](#6-request-pin-change-email)
 		- [7. Change Email](#7-change-email)
 		- [8. Verify Email](#8-verify-email)
-		- [9. Update Name](#8-update-name)
+		- [9. Update Name](#9-update-name)
 		- [10. Update Gender](#10-update-gender)
 		- [11. Update Phone](#11-update-phone)
 	- [C. Master Data Related](#b-master-data-related)
