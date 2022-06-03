@@ -6,11 +6,13 @@
 | Updated At | Version | By | Description | 
 | --- |--- | --- | --- |
 | 2022-05-30 | 0.1.0 | davidbernadi13@gmail.com | Initial draft |
+| 2022-06-03 | 0.1.1 | davidbernadi13@gmail.com | Add Anonymous Token |
 
 **Notes**
 
 - Implementation may have a prefix before each endpoint described here (such as `/v1`).
-- Here's all the endpoint that did not need authorization (selain yang ada disini butuh authorization header) : {{api_url}}v1/login, {{api_url}}v1/register, {{api_url}}v1/verify
+- Here's all the endpoint that did not need authorization (selain yang ada disini butuh authorization header) : {{api_url}}v1/verify
+- Here's all end point non master data related that need anonymous token : {{api_url}}v1/login, {{api_url}}v1/register
 - All error or negative scenario from hit the api will have same format response such as : 
 
 ```json
@@ -42,6 +44,9 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [6. Request Pin Change Email](#6-request-pin-change-email)
 		- [7. Change Email](#7-change-email)
 		- [8. Verify Email](#8-verify-email)
+		- [9. Update Name](#8-update-name)
+		- [10. Update Gender](#10-update-gender)
+		- [11. Update Phone](#11-update-phone)
 	- [C. Master Data Related](#b-master-data-related)
 		- [1. Merk Ban](#1-merk-ban)
 		- [2. Gender](#2-gender)
@@ -72,6 +77,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 - If token valid / authenticated, system will authorize the requests based on user's scope
 - If the requests is out of user's scope, system will respond with `403 Forbidden`
 - If the token expired please hit endpoint /auth/refresh with `Authorization: Bearer {{refresh_token}}` in HTTP Header (if still got response expired please redirect user to login page) and if success renew your token and refresh from the response
+- Some endpoint such as master data related, login and register need anonymous token
 
 `refresh token endpoint GET {{api_url}}v1/auth/refresh. response :`
 ```json
@@ -83,6 +89,18 @@ System uses token authentication (Bearer in HTTP Header get data from login).
         "expired_at": "2022-05-30T12:22:46.938979104+07:00",
         "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDYtMDZUMDk6MjI6NDYuOTM5MDQ1ODE1KzA3OjAwIn0.jQZRZEzy0Uj2AnUrCRWzWYbL_7L34S7W-gRp02U6Q3s",
         "refresh_token_expired": "2022-06-06T09:22:46.939045815+07:00"
+    }
+}
+```
+
+`get anonymous token endpoint GET {{api_url}}v1/auth/anonymous. response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000002",
+    "data": {
+        "anonymous_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI0NTNkYjlmZC02NWI5LTRjNDMtOTAyOS0zYzhkMGYyYmU2ZDYiLCJjdXN0X25hbWUiOiIiLCJleHBpcmVkIjoiMjAyMi0wNy0wNFQyMTowMToxMi4wMzQ0NDc4MDIrMDc6MDAifQ.kdDEzEAJ0tF1zoHjltKkTwD4-4zuFfcE-nEGst9g86g",
+        "expired_at": "2022-07-04T21:01:12.034447802+07:00"
     }
 }
 ```
