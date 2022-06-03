@@ -289,6 +289,66 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
+### 9. Update Name
+
+`POST {{url_api}}v1/users/update-name payload : `
+
+```json
+{
+    "name": "David Bernadi"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 10. Update Gender
+
+`POST {{url_api}}v1/users/update-gender (NOTES USE VALUE GENDER FROM MASTER DATA GENDER) payload : `
+
+```json
+{
+    "gender": "Perempuan"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 11. Update Phone
+
+`POST {{url_api}}v1/users/update-phone payload : `
+
+```json
+{
+    "phone": "081217950200"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
 ## C. Master Data Related
 `(Notes : use anonymous token all master data related endpoint)`
 
