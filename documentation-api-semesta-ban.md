@@ -290,6 +290,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 ```
 
 ## C. Master Data Related
+`(Notes : use anonymous token all master data related endpoint)`
 
 ### 1. Merk Ban
 
