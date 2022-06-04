@@ -12,7 +12,7 @@
 
 - Implementation may have a prefix before each endpoint described here (such as `/v1`).
 - Here's all the endpoint that did not need authorization (selain yang ada disini butuh authorization header) : {{api_url}}v1/verify
-- Here's all end point non master data related that need anonymous token : {{api_url}}v1/login, {{api_url}}v1/register
+- Here's all end point non master data & products related that need anonymous token : {{api_url}}v1/login, {{api_url}}v1/register
 - All error or negative scenario from hit the api will have same format response such as : 
 
 ```json
@@ -77,18 +77,20 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 - If token valid / authenticated, system will authorize the requests based on user's scope
 - If the requests is out of user's scope, system will respond with `403 Forbidden`
 - If the token expired please hit endpoint /auth/refresh with `Authorization: Bearer {{refresh_token}}` in HTTP Header (if still got response expired please redirect user to login page) and if success renew your token and refresh from the response
-- Some endpoint such as master data related, login and register need anonymous token
+- Some endpoint such as master data related, products related, login and register need anonymous token
 
 `refresh token endpoint GET {{api_url}}v1/auth/refresh. response :`
 ```json
 {
     "status": "ok",
-    "request_id": "zelda.id.domainesia.com/jRRIvTeHi6-000005",
+    "request_id": "ONMac-36269/pEwew7CgP6-000001",
     "data": {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDUtMzBUMTI6MjI6NDYuOTM4OTc5MTA0KzA3OjAwIn0.wLDuXWLnI2vnao00WwfaUr7GxC3jpdPgDWJ51QjBFjY",
-        "expired_at": "2022-05-30T12:22:46.938979104+07:00",
-        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIiwiZXhwaXJlZCI6IjIwMjItMDYtMDZUMDk6MjI6NDYuOTM5MDQ1ODE1KzA3OjAwIn0.jQZRZEzy0Uj2AnUrCRWzWYbL_7L34S7W-gRp02U6Q3s",
-        "refresh_token_expired": "2022-06-06T09:22:46.939045815+07:00"
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIGFhIiwiZXhwaXJlZCI6IjIwMjItMDYtMDVUMTE6MDc6MDQuMzE3OTQ4KzA3OjAwIn0.1FE56zLdsvRyibLycX1O_tzRVOC-T27iKFvfdj8aRZU",
+        "expired_at": "2022-06-05T11:07:04.317948+07:00",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzM2NkZThkOS1lNGM4LTQyOTUtOWZjZi1jY2M1ZDgwMjYyNGEiLCJjdXN0X25hbWUiOiJEYXZpZCBCZXJuYWRpIGFhIiwiZXhwaXJlZCI6IjIwMjItMDctMDVUMTE6MDc6MDQuMzE3OTY4KzA3OjAwIn0.rTVNZUalgA3V3T4PiJPZq-xMyNcSWa_f_7sd5SU411E",
+        "refresh_token_expired": "2022-07-05T11:07:04.317968+07:00",
+        "anonymous_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxNDU2MWViNy03YTdjLTQ4M2MtODgyYi1iNzQ4YzFkYjY2ZjgiLCJjdXN0X25hbWUiOiIiLCJleHBpcmVkIjoiMjAyMi0wNi0wNVQxMTowNzowNC4zMTc5NDgrMDc6MDAifQ.pygQX--Us_wFKx3t8jO7q-jRmBuHzRaKwzZ5uQeJYUo",
+        "anonymous_token_expired": "2022-07-04T11:07:04.317975+07:00"
     }
 }
 ```
@@ -350,7 +352,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 ```
 
 ## C. Master Data Related
-`(Notes : use anonymous token all master data related endpoint)`
+`(Notes : use anonymous token all for master data related endpoint)`
 
 ### 1. Merk Ban
 
@@ -419,6 +421,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 ```
 
 ## D. Products Related
+`(Notes : use anonymous token for products related data related endpoint)`
 
 ### 1. Get List Product
 
