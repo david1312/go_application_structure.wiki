@@ -601,6 +601,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
     "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
     "data": "success"
 }
+```
 
 ### 4. Wishlist Remove
 
@@ -620,6 +621,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
     "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
     "data": "success"
 }
+```
 
 ### 5. Wishlist Me
 
