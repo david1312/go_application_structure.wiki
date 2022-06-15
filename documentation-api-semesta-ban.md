@@ -55,6 +55,9 @@ This document is intended as a guideline for Semesta Ban developers.
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
+		- [3. Wishlist Add](#3-wishlist-add)
+		- [4. Wishlist Remove](#4-wishlist-remove)
+		- [5. Wishlist Me](#5-wishlist-me)
 
 
 
@@ -502,7 +505,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
-### 1. Get Product Detail
+### 2. Get Product Detail
 
 `GET {{url_api}}v1/products/detail?params`
 `List params:`
@@ -574,6 +577,93 @@ System uses token authentication (Bearer in HTTP Header get data from login).
             {
                 "url": "Honda Beat 125",
                 "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/hondabeat125.png"
+            }
+        ]
+    }
+}
+```
+
+### 3. Wishlist Add
+
+`POST {{url_api}}v1/products/wishlist/add payload : `
+
+```json
+{
+    "id": 3 // product id integer get from list product response
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+
+### 4. Wishlist Remove
+
+`POST {{url_api}}v1/products/wishlist/remove payload : `
+
+```json
+{
+    "id": 3 // product id integer get from list product response
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+
+### 5. Wishlist Me
+
+`GET {{url_api}}v1/products/wishlist/me?params?`
+`List params:`
+
+```text
+- page      for pagination if needed (default 1, example page=1)
+- limit     value of total data want to show per page (default 10, example limit=10)
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/EfIOZn7qZD-000015",
+    "data": {
+        "info": {
+            "cur_page": 1,
+            "max_page": 1,
+            "limit": 10,
+            "total_record": 2
+        },
+        "data": [
+            {
+                "id": 5,
+                "nama_barang": "IRC TL 4 100/90-14",
+                "disc": 0,
+                "ukuran": "100/90-14",
+                "harga_jual_final": 84000,
+                "is_wishlist": false,
+                "jenis_ban": "TUBE LESS",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+            },
+            {
+                "id": 1,
+                "nama_barang": "IRC TL 2 100/70-17",
+                "disc": 0,
+                "ukuran": "100/70 - 17",
+                "harga_jual_final": 84000,
+                "is_wishlist": false,
+                "jenis_ban": "TUBE TYPE",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
             }
         ]
     }
