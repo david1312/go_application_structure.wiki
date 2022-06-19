@@ -7,6 +7,7 @@
 | --- |--- | --- | --- |
 | 2022-05-30 | 0.1.0 | davidbernadi13@gmail.com | Initial draft |
 | 2022-06-03 | 0.1.1 | davidbernadi13@gmail.com | Add Anonymous Token |
+| 2022-06-19 | 0.2.0 | davidbernadi13@gmail.com | Add Carts Endpoint, add response cust_id for ditampilin di halaman profile |
 
 **Notes**
 
@@ -58,6 +59,11 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [3. Wishlist Add](#3-wishlist-add)
 		- [4. Wishlist Remove](#4-wishlist-remove)
 		- [5. Wishlist Me](#5-wishlist-me)
+		- [6. Cart Add](#6-cart-add)
+		- [7. Cart Remove](#7-cart-remove)
+		- [8. Cart Update](#8-cart-update)
+		- [9. Cart Select Deselect All](#9-cart-select-deselect-all)
+		- [10. Cart Me](#10-cart-me)
 
 
 
@@ -188,7 +194,8 @@ System uses token authentication (Bearer in HTTP Header get data from login).
         "phone_verified": true,
         "gender": "",
         "avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/usr/profile.png",
-        "birthdate": "1996-12-13"
+        "birthdate": "1996-12-13",
+        "cust_id": "CUST-0003"
     }
 }
 ```
@@ -666,6 +673,143 @@ System uses token authentication (Bearer in HTTP Header get data from login).
                 "is_wishlist": false,
                 "jenis_ban": "TUBE TYPE",
                 "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+            }
+        ]
+    }
+}
+```
+
+### 6. Cart Add
+
+`POST {{url_api}}v1/products/cart/add payload : `
+
+```json
+{
+    "id": 3 // product id integer get from list product response
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 7. Cart Remove
+
+`POST {{url_api}}v1/products/cart/remove payload : `
+
+```json
+{
+    "cart_item_id": 5 // get from cart_item_id from response {{url_api}}v1/products/cart/me
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 8. Cart Update
+
+`POST {{url_api}}v1/products/cart/update payload : `
+
+```json
+{
+    "cart_item_id": 3, // get from cart_item_id from response {{url_api}}v1/products/cart/me
+    "qty": 5, //must more than 0 if u want update to 0 use cart remove instead
+    "is_selected": false // for select or deselect item in cart
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 9. Cart Select Deselect All
+
+`POST {{url_api}}v1/products/cart/select-deselect-all payload : `
+
+```json
+{
+    "cart_id": 2, // get from cart_item_id from response {{url_api}}v1/products/cart/me
+    "is_select_all": true // true for select all item on your cart, false for deselect all item
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 10. Cart Me
+
+`GET {{url_api}}v1/products/cart/me?params?`
+`List params:`
+
+```text
+- page      for pagination if needed (default 1, example page=1)
+- limit     value of total data want to show per page (default 10, example limit=10)
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/554B8BJZvo-000016",
+    "data": {
+        "info": {
+            "cur_page": 1,
+            "max_page": 1,
+            "limit": 10,
+            "total_record": 2
+        },
+        "cart_id": 2,
+        "data": [
+            {
+                "cart_item_id": 3,
+                "cart_item_qty": 5,
+                "cart_item_is_selected": true,
+                "id": 7,
+                "nama_barang": "AHM TL 3 100/90-18",
+                "disc": 0,
+                "ukuran": "100/90-18",
+                "harga_jual_final": 84000,
+                "jenis_ban": "TUBE LESS",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+            },
+            {
+                "cart_item_id": 2,
+                "cart_item_qty": 1,
+                "cart_item_is_selected": true,
+                "id": 2,
+                "nama_barang": "FDR GENZI TL 100/80-14",
+                "disc": 0,
+                "ukuran": "100/80-14",
+                "harga_jual_final": 84000,
+                "jenis_ban": "TUBE LESS",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png"
             }
         ]
     }
