@@ -49,6 +49,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [10. Update Gender](#10-update-gender)
 		- [11. Update Phone](#11-update-phone)
 		- [12. Update Birthdate](#12-update-birthdate)
+		- [13. Upload Profile Image](#13-upload-profile-image)
 	- [C. Master Data Related](#b-master-data-related)
 		- [1. Merk Ban](#1-merk-ban)
 		- [2. Gender](#2-gender)
@@ -370,6 +371,25 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 {
     "birthdate": "1996-12-03" // (format yyyy-mm-dd exampole :  "1996-02-21"
 }
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/cS9h9n7puH-000003",
+    "data": "success"
+}
+```
+
+### 13. Upload Profile Image
+
+`POST {{url_api}}v1/users/upload-profile-img payload : `
+
+```form-data
+key : profile_img
+value : "example.png"
 ```
 
 `success response : `
