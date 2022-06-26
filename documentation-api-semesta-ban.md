@@ -387,6 +387,11 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 
 `POST {{url_api}}v1/users/upload-profile-img payload : `
 
+```things to note
+- maximum file upload 1mb (if exeeded will get error)
+- use login token
+```
+
 ```form-data
 key : profile_img
 value : "example.png"
