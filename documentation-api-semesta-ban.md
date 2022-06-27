@@ -495,10 +495,10 @@ value : "example.png"
 - posisi    value of id posisi ban (example : posisi=1) (notes 1 = universal, 2 = depan, 3 = belakang)
 - merkban   value of id merk ban (example : merkban=IRC) (notes get this value from master data merk ban)
 - merkmotor value of id merk motor (example : merkmotor=2) get this value from master brand motor
+- idmotor   value of id motor (example : idmotor=67) get this value from list motor by brand
 - minprice  minimum price of product (example : minprice=1000)
 - maxprice  maximum price of product (example : minprice=100000)
-- orderby   value of for sorting product (example : orderby=price) (notes available value for order by : price, time if value empty default name product)
-- ordertype value for sorting product ascending or descending default ascending (example : ordertype=desc) (notes available value for order by : asc, desc)
+- orderby   value of sorting product (example : orderby=latest) get this value from master data sort by
 - page      for pagination if needed (default 1)
 - limit     value of total data want to show per page (default 10)
 ```
