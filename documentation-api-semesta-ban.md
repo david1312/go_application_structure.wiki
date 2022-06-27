@@ -481,6 +481,66 @@ value : "example.png"
 }
 ```
 
+### 4. Sort By
+
+`GET {{url_api}}v1/master-data/sort-by success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/SDChlqmQwY-000076",
+    "data": [
+        {
+            "value": "latest",
+            "label": "Terbaru"
+        },
+        {
+            "value": "max_price",
+            "label": "Harga Tertinggi"
+        },
+        {
+            "value": "min_price",
+            "label": "Harga Terendah"
+        }
+    ]
+}
+```
+
+### 4. Tire Size
+
+`GET {{url_api}}v1/master-data/tire-size success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/SDChlqmQwY-000077",
+    "data": [
+        {
+            "ring_ban": "RING 10",
+            "list_ukuran": [
+                {
+                    "ukuran": "300-10"
+                },
+                {
+                    "ukuran": "350-10"
+                }
+            ]
+        },
+        {
+            "ring_ban": "RING 12",
+            "list_ukuran": [
+                {
+                    "ukuran": "110/90-12"
+                },
+                {
+                    "ukuran": "100/90-12"
+                }
+            ]
+        }
+    ]
+}
+```
+
 ## D. Products Related
 `(Notes : use anonymous token for products related data related endpoint)`
 
@@ -491,11 +551,11 @@ value : "example.png"
 
 ```text
 - name      value of the name of the product (example : name=ahm)
-- ukuran    coming soon (waiting db fixed from team product)
+- ukuran    value of id ukuran ban can be multipe use "," for multiple data (example : ukuran=100/90-12,100/90-14) get this data from master data tire size
 - posisi    value of id posisi ban (example : posisi=1) (notes 1 = universal, 2 = depan, 3 = belakang)
 - merkban   value of id merk ban (example : merkban=IRC) (notes get this value from master data merk ban)
-- merkmotor value of id merk motor (example : merkmotor=2) get this value from master brand motor
-- idmotor   value of id motor (example : idmotor=67) get this value from list motor by brand
+- merkmotor value of id merk motor (example : merkmotor=2) get this value from master data motor brand
+- idmotor   value of id motor (example : idmotor=67) get this id from list_motor from master data motor list by brand
 - minprice  minimum price of product (example : minprice=1000)
 - maxprice  maximum price of product (example : minprice=100000)
 - orderby   value of sorting product (example : orderby=latest) get this value from master data sort by
