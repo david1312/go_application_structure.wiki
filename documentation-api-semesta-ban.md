@@ -580,22 +580,97 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 ```json
 {
     "status": "ok",
-    "request_id": "zelda.id.domainesia.com/tcjJG8Fggu-000016",
+    "request_id": "zelda.id.domainesia.com/tcjJG8Fggu-000261",
     "data": [
         {
-            "id": 1,
-            "nama": "Bajaj",
-            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/bajaj.png"
+            "kategori": "Motor Bebek",
+            "list_motor": [
+                {
+                    "id": 3,
+                    "nama": "Honda Blade",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 4,
+                    "nama": "Honda CS 1",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 5,
+                    "nama": "Honda Revo",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 6,
+                    "nama": "Honda Revo FIT",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 7,
+                    "nama": "Honda Revo X",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 8,
+                    "nama": "Honda Sonic 150",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 9,
+                    "nama": "Honda Supra GTR150",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 10,
+                    "nama": "Honda Supra X 125",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 11,
+                    "nama": "Honda Supra X 125 Helm-In",
+                    "icon": "default.png"
+                }
+            ]
         },
         {
-            "id": 2,
-            "nama": "Honda",
-            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/honda.png"
-        },
-        {
-            "id": 3,
-            "nama": "Kawasaki",
-            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/kawasaki.png"
+            "kategori": "Motor Matic",
+            "list_motor": [
+                {
+                    "id": 36,
+                    "nama": "Honda All New Scoopy",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 37,
+                    "nama": "Honda Beat Pop",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 38,
+                    "nama": "Honda Beat Sporty",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 39,
+                    "nama": "Honda Beat Street",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 40,
+                    "nama": "Honda Spacy",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 41,
+                    "nama": "Honda Vario 110",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 42,
+                    "nama": "Honda Vario 125",
+                    "icon": "default.png"
+                }
+            ]
         }
     ]
 }
