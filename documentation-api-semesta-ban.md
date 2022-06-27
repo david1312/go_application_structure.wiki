@@ -506,7 +506,7 @@ value : "example.png"
 }
 ```
 
-### 4. Tire Size
+### 5. Tire Size
 
 `GET {{url_api}}v1/master-data/tire-size success response : `
 
@@ -536,6 +536,66 @@ value : "example.png"
                     "ukuran": "100/90-12"
                 }
             ]
+        }
+    ]
+}
+```
+
+### 6. Motor Brand
+
+`GET {{url_api}}v1/master-data/motor-brand success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/tcjJG8Fggu-000016",
+    "data": [
+        {
+            "id": 1,
+            "nama": "Bajaj",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/bajaj.png"
+        },
+        {
+            "id": 2,
+            "nama": "Honda",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/honda.png"
+        },
+        {
+            "id": 3,
+            "nama": "Kawasaki",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/kawasaki.png"
+        }
+    ]
+}
+```
+
+### 7. Motor List By Brand
+
+`GET {{url_api}}v1/master-data/motor-list-by-brand?id_brand_motor=? success response : `
+`note:`
+```
+id_brand_motor  fill this value with id brand motor from master data motor brand
+```
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/tcjJG8Fggu-000016",
+    "data": [
+        {
+            "id": 1,
+            "nama": "Bajaj",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/bajaj.png"
+        },
+        {
+            "id": 2,
+            "nama": "Honda",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/honda.png"
+        },
+        {
+            "id": 3,
+            "nama": "Kawasaki",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/kawasaki.png"
         }
     ]
 }
