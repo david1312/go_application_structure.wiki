@@ -54,6 +54,11 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [1. Merk Ban](#1-merk-ban)
 		- [2. Gender](#2-gender)
 		- [3. Outlet](#3-outlet)
+		- [4. Sort By](#4-sort-by)
+		- [5. Tire Size](#5-tire-size)
+		- [6. Motor Brand](#6-motor-brand)
+		- [7. Motor List By Brand](#7-motor-list-by-brand)
+
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
@@ -488,8 +493,8 @@ value : "example.png"
 - name      value of the name of the product (example : name=ahm)
 - ukuran    coming soon (waiting db fixed from team product)
 - posisi    value of id posisi ban (example : posisi=1) (notes 1 = universal, 2 = depan, 3 = belakang)
-- merkban   value of id merk ban (example : merkban= irc) (notes get this value from master data merk ban)
-- merkmotor coming soon (waiting db fixed from team product)
+- merkban   value of id merk ban (example : merkban=IRC) (notes get this value from master data merk ban)
+- merkmotor value of id merk motor (example : merkmotor=2) get this value from master brand motor
 - minprice  minimum price of product (example : minprice=1000)
 - maxprice  maximum price of product (example : minprice=100000)
 - orderby   value of for sorting product (example : orderby=price) (notes available value for order by : price, time if value empty default name product)
