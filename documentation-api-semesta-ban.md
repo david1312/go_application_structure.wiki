@@ -8,6 +8,7 @@
 | 2022-05-30 | 0.1.0 | davidbernadi13@gmail.com | Initial draft |
 | 2022-06-03 | 0.1.1 | davidbernadi13@gmail.com | Add Anonymous Token |
 | 2022-06-19 | 0.2.0 | davidbernadi13@gmail.com | Add Carts Endpoint, add response cust_id for ditampilin di halaman profile |
+| 2022-07-13 | 0.3.0 | davidbernadi13@gmail.com | Add Basic Transaction Endpoints |
 
 **Notes**
 
@@ -59,7 +60,6 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [6. Motor Brand](#6-motor-brand)
 		- [7. Motor List By Brand](#7-motor-list-by-brand)
 		- [8. Payment Method](#8-payment-method)
-
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
@@ -71,6 +71,9 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [8. Cart Update](#8-cart-update)
 		- [9. Cart Select Deselect All](#9-cart-select-deselect-all)
 		- [10. Cart Me](#10-cart-me)
+	- [E. Transactions Related](#e-transactions-related)
+		- [1. Submit Transactions](#1-submit-transactions)
+		- [2. Inquiry Schedule](#2-inquiry-schedule)
 
 
 
@@ -724,22 +727,22 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 
 ### 1. Get List Product
 
-`GET {{url_api}}v1/products?params`
-`List params:`
+`POST {{url_api}}v1/products?params`
 
-```text
-- name      value of the name of the product (example : name=ahm)
-- ukuran    value of id ukuran ban can be multipe use "," for multiple data (example : ukuran=100/90-12,100/90-14) get this data from master data tire size
-- posisi    value of id posisi ban (example : posisi=1) (notes 1 = universal, 2 = depan, 3 = belakang)
-- merkban   value of id merk ban (example : merkban=IRC) (notes get this value from master data merk ban)
-- merkmotor value of id merk motor (example : merkmotor=2) get this value from master data motor brand
-- idmotor   value of id motor (example : idmotor=67) get this id from list_motor from master data motor list by brand
-- minprice  minimum price of product (example : minprice=1000)
-- maxprice  maximum price of product (example : minprice=100000)
-- orderby   value of sorting product (example : orderby=latest) get this value from master data sort by
-- page      for pagination if needed (default 1)
-- limit     value of total data want to show per page (default 10)
-```
+`request payload:`
+```json
+{
+    "name": "", //example "IRC"
+    "ukuran": "", //can multiple use "," separator ex : "100/70-17,100/90-14" get this data from master data tire size
+    "merkban": "", //can multiple use "," separator ex : "IRC,FDR" (notes get this value from master data merk ban)
+    "merkmotor": [1,4], ///can multiple use array int even single value keep use array get this value from master data motor brand
+    "idmotor": 67, //value of id motor (example : idmotor=67) get this id from list_motor from master data motor list by brand
+    "minprice": 0,
+    "maxprice": 0,
+    "orderby": "lastest", //value of sorting product (example : orderby=latest) get this value from master data sort by
+    "limit": 10, //for pagination if needed (default 1)
+    "page": 1 //  value of total data want to show per page (default 10)
+}
 
 `success response : `
 
