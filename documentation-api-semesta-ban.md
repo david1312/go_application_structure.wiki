@@ -78,8 +78,6 @@ This document is intended as a guideline for Semesta Ban developers.
 
 
 
-
-
 ## A. Authentication
 
 For Web Client related API (Part B, C, D & E), authentication is based on shared domain's cookie. When the cookies are
@@ -1085,5 +1083,188 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
             }
         ]
     }
+}
+```
+
+## E. Transactions Related
+`(Notes : use login token for transactions related data related endpoint)`
+
+### 1. Submit Transaction
+
+`POST {{url_api}}v1/transactions/submit payload : `
+
+```json
+{
+    "schedule_date": "2022-07-13", //format yyyy-mm-dd
+    "schedule_time": "13:00", //get schedule time
+    "id_outlet": 1, //get from master data outlet
+    "tran_type": "Booking Outlet", //enum types ["Booking Outlet", "Kirim Barang"] for now isi default aja Booking Outlet
+    "payment_method": "COD", // get from master data payment method 
+    "notes": "nanti datengnya agak telat", //optional 
+    "list_product": [
+        {
+            "product_id": 1,
+            "qty": 2,
+            "price": 90000000
+        },
+        {
+            "product_id": 2,
+            "qty": 10,
+            "price": 84000
+        }
+    ]
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/m7UOANpSSo-000008",
+    "data": "success"
+}
+```
+
+### 2. Inquiry Schedule
+
+`GET {{url_api}}v1/transactions/inquiry/schedule success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-32204/Sbzc8HiKcs-000001",
+    "data": [
+        {
+            "schedule_date": "2022-07-13",
+            "list_schedule": [
+                {
+                    "schedule_time": "08:00",
+                    "order_count": 0, //jaga2 barangkali kedepannya butuh 
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "09:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "10:00",
+                    "order_count": 3,
+                    "is_available": false
+                },
+                {
+                    "schedule_time": "11:00",
+                    "order_count": 2,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "12:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "13:00",
+                    "order_count": 1,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "14:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "15:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "16:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "17:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "18:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "19:00",
+                    "order_count": 0,
+                    "is_available": true
+                }
+            ]
+        },
+        {
+            "schedule_date": "2022-07-14",
+            "list_schedule": [
+                {
+                    "schedule_time": "08:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "09:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "10:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "11:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "12:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "13:00",
+                    "order_count": 1,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "14:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "15:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "16:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "17:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "18:00",
+                    "order_count": 0,
+                    "is_available": true
+                },
+                {
+                    "schedule_time": "19:00",
+                    "order_count": 0,
+                    "is_available": true
+                }
+            ]
+        }
+    ]
 }
 ```
