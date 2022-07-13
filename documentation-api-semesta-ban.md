@@ -72,7 +72,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [9. Cart Select Deselect All](#9-cart-select-deselect-all)
 		- [10. Cart Me](#10-cart-me)
 	- [E. Transactions Related](#e-transactions-related)
-		- [1. Submit Transactions](#1-submit-transactions)
+		- [1. Submit Transaction](#1-submit-transaction)
 		- [2. Inquiry Schedule](#2-inquiry-schedule)
 
 
