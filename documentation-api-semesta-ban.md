@@ -58,6 +58,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [5. Tire Size](#5-tire-size)
 		- [6. Motor Brand](#6-motor-brand)
 		- [7. Motor List By Brand](#7-motor-list-by-brand)
+		- [8. Payment Method](#8-payment-method)
 
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
@@ -675,6 +676,48 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
     ]
 }
 ```
+
+### 8. Payment Method
+
+`GET {{url_api}}v1/master-data/payment-method success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/sD64qP3ama-000003",
+    "data": [
+        {
+            "category": "Bayar Langsung",
+            "list_payment_method": [
+                {
+                    "id": "COD",
+                    "description": "Bayar Langsung di Outlet kami",
+                    "is_default": true,
+                    "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png"
+                }
+            ]
+        },
+        {
+            "category": "Transfer Bank",
+            "list_payment_method": [
+                {
+                    "id": "TF_BNI",
+                    "description": "Transfer Bank BNI",
+                    "is_default": false,
+                    "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/bni.png"
+                },
+                {
+                    "id": "TF_BCA",
+                    "description": "Transfer Bank BCA",
+                    "is_default": false,
+                    "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/bca.png"
+                }
+            ]
+        }
+    ]
+}
+```
+
 
 ## D. Products Related
 `(Notes : use anonymous token for products related data related endpoint)`
