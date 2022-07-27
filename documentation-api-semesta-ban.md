@@ -1272,7 +1272,7 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 
 ### 3. History Transaction
 
-`POST {{url_api}}v1/transactions/submit payload : `
+`POST {{url_api}}v1/transactions/history : `
 
 ```json
 {
