@@ -732,8 +732,8 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 ```json
 {
     "name": "", //example "IRC"
-    "ukuran": "", //can multiple use "," separator ex : "100/70-17,100/90-14" get this data from master data tire size
-    "merkban": "", //can multiple use "," separator ex : "IRC,FDR" (notes get this value from master data merk ban)
+    "ukuran": [], //can multiple use array string separator ex : ["100/70-17","100/90-14"] get this data from master data tire size
+    "merkban": [], //can multiple use array string separator ex : ["AHM","IRC"] (notes get this value from master data merk ban)
     "merkmotor": [1,4], ///can multiple use array int even single value keep use array get this value from master data motor brand
     "idmotor": 67, //value of id motor (example : idmotor=67) get this id from list_motor from master data motor list by brand
     "minprice": 0,
@@ -1288,23 +1288,24 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 ```json
 {
     "status": "ok",
-    "request_id": "zelda.id.domainesia.com/Ea3oiWo1bL-000003",
+    "request_id": "ONMac-32204/Slyo7NwtbZ-000002",
     "data": {
         "info": {
             "cur_page": 1,
-            "max_page": 1,
-            "limit": 10,
-            "total_record": 3
+            "max_page": 4,
+            "limit": 2,
+            "total_record": 7
         },
         "data": [
             {
-                "invoice_id": "INV-20220713-0003",
+                "invoice_id": "INV-20220728-0005",
                 "status": "Menunggu Pembayaran",
                 "total_amount": 180840000,
                 "total_amount_formatted": "Rp180.840.000",
                 "payment_method_desc": "Bayar Langsung di Outlet kami",
                 "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
-                "created_at": "13 July 2022",
+                "payment_due": "29 July 2022 11:53", //tanggal jatuh tempo
+                "created_at": "28 July 2022",
                 "list_product": [
                     {
                         "id": 1,
@@ -1339,41 +1340,7 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                 "total_amount_formatted": "Rp180.840.000",
                 "payment_method_desc": "Bayar Langsung di Outlet kami",
                 "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
-                "created_at": "13 July 2022",
-                "list_product": [
-                    {
-                        "id": 1,
-                        "nama_barang": "IRC TL 2 100/70-17",
-                        "ukuran": "100/70-17",
-                        "qty": 2,
-                        "harga_satuan": 90000000,
-                        "harga_satuan_formatted": "Rp90.000.000",
-                        "harga_total": 180000000,
-                        "harga_total_formatted": "Rp180.000.000",
-                        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
-                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
-                    },
-                    {
-                        "id": 2,
-                        "nama_barang": "FDR GENZI TL 100/80-14",
-                        "ukuran": "100/80-14",
-                        "qty": 10,
-                        "harga_satuan": 84000,
-                        "harga_satuan_formatted": "Rp84.000",
-                        "harga_total": 840000,
-                        "harga_total_formatted": "Rp840.000",
-                        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
-                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png"
-                    }
-                ]
-            },
-            {
-                "invoice_id": "INV-20220713-0002",
-                "status": "Menunggu Pembayaran",
-                "total_amount": 180840000,
-                "total_amount_formatted": "Rp180.840.000",
-                "payment_method_desc": "Bayar Langsung di Outlet kami",
-                "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
+                "payment_due": "28 July 2022 11:46",
                 "created_at": "13 July 2022",
                 "list_product": [
                     {
