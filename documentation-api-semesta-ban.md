@@ -76,6 +76,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [1. Submit Transaction](#1-submit-transaction)
 		- [2. Inquiry Schedule](#2-inquiry-schedule)
 		- [3. History Transaction](#3-history-transaction)
+		- [4. Payment Instruction](#4-payment-instruction)
 
 
 
@@ -1403,3 +1404,62 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
     }
 }
 ```
+
+### 4. Payment Instruction
+
+`POST {{url_api}}v1/payment-instruction : `
+
+```json
+{
+    "invoice_id": "INV-20220813-0044"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/YKebW7fYrs-000003",
+    "data": {
+        "payment_method_desc": "BCA Virtual Account",
+        "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/bca.png",
+        "total_amount_formatted": "Rp1.000.000",
+        "virtual_account": "",
+        "atm_title": "ATM BCA",
+        "instructions_atm": [
+            "Masukkan Kartu Anda.",
+            "Pilih Bahasa.",
+            "Masukkan PIN ATM Anda.",
+            "Pilih `Menu Lainnya`.",
+            "Pilih `Transfer`.",
+            "Pilih Jenis rekening yang akan Anda gunakan (Contoh; `Dari Rekening Tabungan`).",
+            "Pilih `Virtual Account Billing`.",
+            "Masukkan nomor Virtual Account Anda (contoh: 8241002201150001).",
+            "Tagihan yang harus dibayarkan akan muncul pada layar konfirmasi.",
+            "Konfirmasi, apabila telah sesuai, lanjutkan transaksi.",
+            "Transaksi Anda telah selesai."
+        ],
+        "instructions_internet_banking": [
+            "Ketik alamat https://ibank.bni.co.id kemudian klik `Enter`.",
+            "Masukkan User ID dan Password.",
+            "Pilih menu `Transfer`.",
+            "Pilih `Virtual Account Billing`.",
+            "Kemudian masukan nomor Virtual Account Anda (contoh: 8241002201150001) yang hendak dibayarkan. Lalu pilih rekening debet yang akan digunakan. Kemudian tekan `lanjut`.",
+            "Kemudin tagihan yang harus dibayarkan akan muncul pada layar konfirmasi.",
+            "Masukkan Kode Otentikasi Token.",
+            "Pembayaran Anda telah berhasil."
+        ],
+        "instructions_mobile_banking": [
+            "Akses BNI Mobile Banking dari handphone kemudian masukkan user ID dan password.",
+            "Pilih menu `Transfer`.",
+            "Pilih menu `Virtual Account Billing` kemudian pilih rekening debet.",
+            "Masukkan nomor Virtual Account Anda (contoh: 8241002201150001) pada menu `input baru`.",
+            "Tagihan yang harus dibayarkan akan muncul pada layar konfirmasi",
+            "Konfirmasi transaksi dan masukkan Password Transaksi.",
+            "Pembayaran Anda Telah Berhasil."
+        ]
+    }
+}
+```
+
