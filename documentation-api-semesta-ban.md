@@ -51,7 +51,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [11. Update Phone](#11-update-phone)
 		- [12. Update Birthdate](#12-update-birthdate)
 		- [13. Upload Profile Image](#13-upload-profile-image)
-		- [14. Signin Signup Google](#14-signin-signup-gmail)
+		- [14. Signin Signup Google](#14-signin-signup-google)
 	- [C. Master Data Related](#b-master-data-related)
 		- [1. Merk Ban](#1-merk-ban)
 		- [2. Gender](#2-gender)
