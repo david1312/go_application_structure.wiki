@@ -51,6 +51,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [11. Update Phone](#11-update-phone)
 		- [12. Update Birthdate](#12-update-birthdate)
 		- [13. Upload Profile Image](#13-upload-profile-image)
+		- [14. Signin Signup Google](#14-signin-signup-gmail)
 	- [C. Master Data Related](#b-master-data-related)
 		- [1. Merk Ban](#1-merk-ban)
 		- [2. Gender](#2-gender)
@@ -414,6 +415,35 @@ value : "example.png"
     "data": "success"
 }
 ```
+
+### 14. Signin Signup Google
+
+use this endpoint either for handling signin and signup app via google gmail
+
+`POST {{url_api}}v1/login payload :`
+```json
+{
+    "display_name": "Andre kuy",
+    "email": "andre-lae@gmail.com",
+    "id": "103934332868715156352",
+    "photo_url": "https://lh3.googleusercontent.com/a/AItbvmnqwY2o8XBOL5h6-n11OdZCaLQJWY7tbH3vL3VY=s96-c",
+    "server_auth_code": "4/0AdQt8qjSeWi3V9KFLJwnssJBhOFVGbBIhpnVRVUla0OYwMTnjhOaHMbW8_H69dl_7-Yuag"
+}
+```
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/5JZ8G82fQv-000001",
+    "data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiJhMGY3ZmQyZi0wMzAyLTQzNDMtOGIyMy00MWQ0ZWUxZjM5MmQiLCJjdXN0X25hbWUiOiJBbmRyZSBrdXkiLCJleHBpcmVkIjoiMjAyMi0wOC0xNFQxMToxMDowMy43MzIxNTMrMDc6MDAifQ.TFC-FAJYAFEs04CkPlC2k8me-_s36priW4AJvdfdMhc",
+        "expired_at": "2022-08-14T11:10:03.732153+07:00",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiJhMGY3ZmQyZi0wMzAyLTQzNDMtOGIyMy00MWQ0ZWUxZjM5MmQiLCJjdXN0X25hbWUiOiJBbmRyZSBrdXkiLCJleHBpcmVkIjoiMjAyMi0wOS0xMlQxMToxMDowMy43MzIzNjUrMDc6MDAifQ.WJ93dZNprXioDnjIoP-dDshhaG7ZSHG040-ukVn85Mg",
+        "refresh_token_expired": "2022-09-12T11:10:03.732365+07:00"
+    }
+}
+```
+
 
 ## C. Master Data Related
 `(Notes : use anonymous token all for master data related endpoint)`
