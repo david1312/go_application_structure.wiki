@@ -420,7 +420,7 @@ value : "example.png"
 
 use this endpoint either for handling signin and signup app via google gmail
 
-`POST {{url_api}}v1/login payload :`
+`POST {{url_api}}v1/signin-google payload :`
 ```json
 {
     "display_name": "Andre kuy",
