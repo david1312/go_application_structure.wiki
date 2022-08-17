@@ -77,6 +77,8 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [2. Inquiry Schedule](#2-inquiry-schedule)
 		- [3. History Transaction](#3-history-transaction)
 		- [4. Payment Instruction](#4-payment-instruction)
+	- [F. Ratings Related](#f-ratings-related)
+		- [1. Submit Outlet Rating](#1-submit-outlet-rating)
 
 
 
@@ -1462,4 +1464,30 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
     }
 }
 ```
+
+## F. Ratings Related
+
+### 1. Submit Outlet Rating
+
+`POST {{url_api}}v1/ratings/outlet/submit payload :`
+```
+request body type : formdata
+```
+
+| Key | Type | Value | Notes | 
+| --- |--- | --- | --- |
+| photos | file | test.png | optional, can be multiple file |
+| outlet_id | text | 1 | mandatory |
+| comment | text | pelayananannya ramah | optional |
+| rate | text | 1 | mandatory, isinya nilai 1-5 |
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
 
