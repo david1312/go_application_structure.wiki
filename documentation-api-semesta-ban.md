@@ -79,6 +79,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [4. Payment Instruction](#4-payment-instruction)
 	- [F. Ratings Related](#f-ratings-related)
 		- [1. Submit Outlet Rating](#1-submit-outlet-rating)
+		- [2. History Outlet Rating](#2-history-outlet-rating)
 
 
 
@@ -1490,4 +1491,78 @@ request body type : formdata
 }
 ```
 
+### 2. History Outlet Rating
+
+`POST {{url_api}}v1/ratings/outlet/history : `
+
+```json
+{
+    "outlet_id": 1,
+    "ratings": [1,2], // rating array of int 1 sampai 5 tergantung rating yang di pilih di ui bisa multiple
+    "with_media": false,
+    "with_comment": false,
+    "limit": 10, //for pagination if needed (default 1)
+    "page": 1 //  value of total data want to show per page (default 10)
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/BTzKstsOyU-000002",
+    "data": {
+        "info": {
+            "cur_page": 1,
+            "max_page": 1,
+            "limit": 10,
+            "total_record": 3
+        },
+        "summary_rating": {
+            "avg_rating": "3.8",
+            "satisfy_level": "76.67%",
+            "all": 12,
+            "with_media": 2,
+            "with_comment": 11,
+            "rate_five": 6,
+            "rate_four": 2,
+            "rate_three": 1,
+            "rate_two": 2,
+            "rate_one": 1
+        },
+        "list": [
+            {
+                "id": 4,
+                "customer_name": "David Slebew",
+                "customer_avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/usr/pic-3737862308.png",
+                "rating": 2,
+                "outlet_name": "Semesta Ban",
+                "comment": "rating 2 hehe",
+                "created_at": "2022-08-10T15:23:51Z",
+                "list_images": null
+            },
+            {
+                "id": 3,
+                "customer_name": "David Slebew",
+                "customer_avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/usr/pic-3737862308.png",
+                "rating": 2,
+                "outlet_name": "Semesta Ban",
+                "comment": "rating 2",
+                "created_at": "2022-08-10T15:23:48Z",
+                "list_images": null
+            },
+            {
+                "id": 2,
+                "customer_name": "David Slebew",
+                "customer_avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/usr/pic-3737862308.png",
+                "rating": 1,
+                "outlet_name": "Semesta Ban",
+                "comment": "rating 1",
+                "created_at": "2022-08-10T15:23:44Z",
+                "list_images": null
+            }
+        ]
+    }
+}
+```
 
