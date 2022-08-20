@@ -77,7 +77,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [2. Inquiry Schedule](#2-inquiry-schedule)
 		- [3. History Transaction](#3-history-transaction)
 		- [4. Payment Instruction](#4-payment-instruction)
-		- [5. Detail Transaction](#4-detail-transaction)
+		- [5. Detail Transaction](#5-detail-transaction)
 	- [F. Ratings Related](#f-ratings-related)
 		- [1. Submit Outlet Rating](#1-submit-outlet-rating)
 		- [2. History Outlet Rating](#2-history-outlet-rating)
