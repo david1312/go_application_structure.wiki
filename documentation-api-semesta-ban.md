@@ -1485,7 +1485,7 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
     "request_id": "Davids-MacBook-Air.local/9ZsWpyo6uA-000003",
     "data": {
         "invoice_id": "INV-20220713-0002",
-        "banner_information": "Ban pilihan mu akan dipasang dalam 5 hari",
+        "banner_information": "Ban pilihan mu akan dipasang dalam 5 hari", //empty string if tanggal pemasangan sudah lewat
         "installation_time": "Kamis, 25 August 2022, 13:00 WIB",
         "outlet_name": "Semesta Ban",
         "outlet_cs_number": "081217950269",
