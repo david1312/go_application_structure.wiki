@@ -1491,6 +1491,8 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
         "outlet_cs_number": "081217950269",
         "outlet_address": "Jl Raya Kuningan Losari KM 39,5, Desa, Bojongnegara 45188, Ciledug, Cirebon",
         "reschedule_time": "Kamis, 25 August 2022, 13:15 WIB",
+        "is_enable_review": false,
+        "is_enable_reschedule": false,
         "list_product": [
             {
                 "id": 1,
