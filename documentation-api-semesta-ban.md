@@ -1340,6 +1340,9 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                 "payment_method_desc": "Bayar Langsung di Outlet kami",
                 "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
                 "payment_due": "29 July 2022 11:53", //tanggal jatuh tempo
+                "outlet_id": 1,
+                "outlet_name": "Semesta Ban",
+                "outlet_cs_number": "081217950269",
                 "created_at": "28 July 2022",
                 "list_product": [
                     {
@@ -1352,7 +1355,8 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                         "harga_total": 180000000,
                         "harga_total_formatted": "Rp180.000.000",
                         "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
-                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png",
+                        "jenis_ban": "TUBE TYPE"
                     },
                     {
                         "id": 2,
@@ -1364,7 +1368,8 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                         "harga_total": 840000,
                         "harga_total_formatted": "Rp840.000",
                         "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
-                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png"
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png",
+                        "jenis_ban": "TUBE TYPE"
                     }
                 ]
             },
@@ -1375,6 +1380,9 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                 "total_amount_formatted": "Rp180.840.000",
                 "payment_method_desc": "Bayar Langsung di Outlet kami",
                 "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
+                "outlet_id": 1,
+                "outlet_name": "Semesta Ban",
+                "outlet_cs_number": "081217950269",
                 "payment_due": "28 July 2022 11:46",
                 "created_at": "13 July 2022",
                 "list_product": [
@@ -1388,7 +1396,8 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                         "harga_total": 180000000,
                         "harga_total_formatted": "Rp180.000.000",
                         "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
-                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png"
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png",
+                        "jenis_ban": "TUBE TYPE"
                     },
                     {
                         "id": 2,
@@ -1400,7 +1409,8 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                         "harga_total": 840000,
                         "harga_total_formatted": "Rp840.000",
                         "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
-                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png"
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png",
+                        "jenis_ban": "TUBE TYPE"
                     }
                 ]
             }
