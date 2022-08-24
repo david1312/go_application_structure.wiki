@@ -1314,7 +1314,7 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
     "limit": 10, //for pagination if needed (default 1)
     "page": 1 //  value of total data want to show per page (default 10)
     "trans_status": [] //array of string value can multiple value get from enum (recommended store in contants) example : ["Menunggu Pembayaran", "Diproses"]
-    //here the enum list of trans_status : ["Menunggu Pembayaran", "Menunggu Konfirmasi", "Menunggu Kedatangan", "Diproses", "Selesai"]
+    //here the enum list of trans_status : ["Menunggu Pembayaran", "Menunggu Dipasang", "Diproses", "Berhasil", "Selesai", "Pesanan Dibatalkan"]
 }
 ```
 
