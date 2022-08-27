@@ -36,6 +36,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [1. Authorization](#1-authorization)
 	- [B. Merchant Related](#b-merchant-related)
 		- [1. Login](#1-login)
+		- [2. Merchant Profile](#2-merchant-profile)
 
 
 
@@ -121,4 +122,25 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 }
 ```
 
+### 2. Merchant Profile
 
+`GET {{url_api}}v1/merchant/me`
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/9mwyKys8Dw-000001",
+    "data": {
+        "username": "merchant1",
+        "outlet_id": 1,
+        "outlet_name": "Semesta Ban",
+        "outlet_avatar": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merchant/default.png",
+        "outlet_email": "bernadi73@gmail.com",
+        "outlet_cs_number": "081217950269",
+        "outlet_address": "Jl Raya Kuningan Losari KM 39,5, Desa, Bojongnegara 45188",
+        "outlet_city": "Cirebon",
+        "outlet_gmap_url": "https://goo.gl/maps/e2HJnDKKfzuCeMqZ9"
+    }
+}
+```
