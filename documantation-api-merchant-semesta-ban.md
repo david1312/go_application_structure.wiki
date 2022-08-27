@@ -91,7 +91,7 @@ System uses token authentication (Bearer in HTTP Header get data from login).
 
 ### 1. Login
 
-`POST {{url_api}}v1/merchant/login payload :`
+`POST {{url_api}}v1/merchant/auth/login payload :`
 ```json
 {
     "username": "merchant1",
