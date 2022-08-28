@@ -63,6 +63,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [7. Motor List By Brand](#7-motor-list-by-brand)
 		- [8. Payment Method](#8-payment-method)
 		- [9. Toprank Motor](#9-toprank-motor)
+		- [10. Asset Image](#10-asset-image)
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
@@ -795,6 +796,22 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 }
 ```
 
+### 10. Asset Image
+
+`GET {{url_api}}v1/master-data/asset-img success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/8ZGtwM9Fsu-000001",
+    "data": {
+        "promo_banner": {
+            "alt": "Promo Banner",
+            "img_url": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/banner-promo-agustus-2022.png"
+        }
+    }
+}
+```
 
 ## D. Products Related
 `(Notes : use anonymous token for products related data related endpoint)`
