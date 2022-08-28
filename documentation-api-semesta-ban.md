@@ -9,6 +9,7 @@
 | 2022-06-03 | 0.1.1 | davidbernadi13@gmail.com | Add Anonymous Token |
 | 2022-06-19 | 0.2.0 | davidbernadi13@gmail.com | Add Carts Endpoint, add response cust_id for ditampilin di halaman profile |
 | 2022-07-13 | 0.3.0 | davidbernadi13@gmail.com | Add Basic Transaction Endpoints |
+| 2022-08-28 | 0.4.0 | davidbernadi13@gmail.com | Add Review / rating Endpoint, and many more |
 
 **Notes**
 
@@ -61,6 +62,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [6. Motor Brand](#6-motor-brand)
 		- [7. Motor List By Brand](#7-motor-list-by-brand)
 		- [8. Payment Method](#8-payment-method)
+		- [9. Toprank Motor](#8-toprank-motor)
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
@@ -750,6 +752,44 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
                     "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/bca.png"
                 }
             ]
+        }
+    ]
+}
+```
+
+### 9. Toprank Motor
+
+`GET {{url_api}}v1/master-data/toprank-motor success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/iuPAcOQvVR-000001",
+    "data": [
+        {
+            "id": 38,
+            "nama": "Honda Beat Sporty",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-beat.png"
+        },
+        {
+            "id": 42,
+            "nama": "Honda Vario 125",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-vario-125.png"
+        },
+        {
+            "id": 68,
+            "nama": "Honda Vario 150",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-vario-150.png"
+        },
+        {
+            "id": 41,
+            "nama": "Honda Vario 110",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-vario-125.png"
+        },
+        {
+            "id": 63,
+            "nama": "Yamaha Soul GT",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/yamaha-soul-gt.png"
         }
     ]
 }
