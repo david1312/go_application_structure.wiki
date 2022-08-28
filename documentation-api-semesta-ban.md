@@ -62,7 +62,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [6. Motor Brand](#6-motor-brand)
 		- [7. Motor List By Brand](#7-motor-list-by-brand)
 		- [8. Payment Method](#8-payment-method)
-		- [9. Toprank Motor](#8-toprank-motor)
+		- [9. Toprank Motor](#9-toprank-motor)
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
