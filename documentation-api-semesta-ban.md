@@ -1552,17 +1552,20 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 ```json
 {
     "status": "ok",
-    "request_id": "Davids-MacBook-Air.local/9ZsWpyo6uA-000003",
+    "request_id": "zelda.id.domainesia.com/9kdf7pKIjX-000001",
     "data": {
         "invoice_id": "INV-20220713-0002",
-        "banner_information": "Ban pilihan mu akan dipasang dalam 5 hari", //empty string if tanggal pemasangan sudah lewat
-        "installation_time": "Kamis, 25 August 2022, 13:00 WIB",
+        "banner_information": "",
+        "installation_time": "Sabtu, 16 July 2022, 13:00 WIB",
         "outlet_name": "Semesta Ban",
         "outlet_cs_number": "081217950269",
         "outlet_address": "Jl Raya Kuningan Losari KM 39,5, Desa, Bojongnegara 45188, Ciledug, Cirebon",
-        "reschedule_time": "Kamis, 25 August 2022, 13:15 WIB",
+        "reschedule_time": "Sabtu, 16 July 2022, 13:15 WIB",
         "is_enable_review": false,
         "is_enable_reschedule": false,
+        "payment_method": "COD",
+        "payment_method_desc": "Bayar Langsung di Outlet kami",
+        "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
         "list_product": [
             {
                 "id": 1,
