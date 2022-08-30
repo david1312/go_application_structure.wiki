@@ -1214,8 +1214,11 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 ```json
 {
     "status": "ok",
-    "request_id": "ONMac-36269/m7UOANpSSo-000008",
-    "data": "success"
+    "request_id": "Davids-MacBook-Air.local/NI9xHzsz9U-000001",
+    "data": {
+        "status": "success",
+        "invoice_id": "INV-20220830-0045"
+    }
 }
 ```
 
