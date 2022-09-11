@@ -82,6 +82,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [3. History Transaction](#3-history-transaction)
 		- [4. Payment Instruction](#4-payment-instruction)
 		- [5. Detail Transaction](#5-detail-transaction)
+		- [6. Count Transactiion](#6-count-transaction)
 	- [F. Ratings Related](#f-ratings-related)
 		- [1. Submit Outlet Rating](#1-submit-outlet-rating)
 		- [2. History Outlet Rating](#2-history-outlet-rating)
@@ -1619,6 +1620,24 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 }
 ```
 
+### 6. Count Transaction
+
+`GET {{url_api}}v1/transactions/count : `
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/e7xvdBeV6P-000001",
+    "data": {
+        "waiting_payment": 2,
+        "waiting_to_process": 0,
+        "on_progress": 0,
+        "succeed": 1
+    }
+}
+```
 
 ## F. Ratings Related
 
