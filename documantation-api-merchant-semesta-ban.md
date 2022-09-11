@@ -52,6 +52,8 @@ This document is intended as a guideline for Semesta Ban developers.
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
+	- [E. Transactions Related](#e-transactions-related)
+		- [1. Update Status Transaction](#1-update-status-transaction)
 
 
 
@@ -579,6 +581,40 @@ request body type : formdata
     "id": 1
 }
 ```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+## E. Transactions Related
+
+### 1. Update Status Transaction
+
+`POST {{url_api}}v1/merchant/transactions/update-status payload: `
+
+```json
+{
+    "invoice_id": "INV-20220713-0002", //id invoice mandatory
+    "status": "Diproses", // mandatory list available status : "Menunggu Pembayaran", "Menunggu Dipasang", "Diproses", "Berhasil", "Pesanan Dibatalkan", "Selesai"
+    "notes": "mantulssss wesi" //optional munculkan modal alasan pembatalan jika membatalkan pesanan
+}
+```
+
+```
+mapping action transaction merchan
+```
+
+| status | list action / button | Notes | 
+| --- |--- | --- |
+| Menunggu Pembayaran | Lihat Detail, Batalkan Pesanan | hit api dengan value payload status "Pesanan Dibatalkan" ketika melakukan batalkan pesanan kemudian serta berikan inputan field alasan pembatalan sebelum submit / hit api|
+| Menunggu Dipasang | Lihat Detail, Proses Pesanan, Batalkan Pesanan | hit api dengan value payload status "Diproses" ketika melakukan proses pesanan |
+| Diproses | Lihat Detail, Selesaikan Pesanan | hit api dengan value payload status "Berhasil" ketika melakukan selesaikan pesanan|
+| Berhasil /  Pesanan Dibatalkan / Selesai | Lihat Detail |  |
 
 `success response :`
 ```json
