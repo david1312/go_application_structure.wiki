@@ -569,3 +569,22 @@ request body type : formdata
     "data": "success"
 }
 ```
+
+### 2. Delete Product
+
+`POST {{url_api}}v1/merchant/products/delete payload: `
+
+```json
+{
+    "id": 1
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
