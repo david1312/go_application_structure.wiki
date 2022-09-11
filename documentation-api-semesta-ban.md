@@ -64,6 +64,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [8. Payment Method](#8-payment-method)
 		- [9. Toprank Motor](#9-toprank-motor)
 		- [10. Asset Image](#10-asset-image)
+		- [11. Tire Type](#11-tire-type)
 	- [D. Products Related](#b-product-related)
 		- [1. Get List Product](#1-get-list-product)
 		- [2. Get Product Detail](#2-get-product-detail)
@@ -810,6 +811,26 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
             "img_url": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/banner-promo-agustus-2022.png"
         }
     }
+}
+```
+
+
+### 11. Tire Type
+
+`GET {{url_api}}v1/master-data/tire-type success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/GxeYUcFcaz-000003",
+    "data": [
+        {
+            "value": "TUBE TYPE"
+        },
+        {
+            "value": "TUBE LESS"
+        }
+    ]
 }
 ```
 
