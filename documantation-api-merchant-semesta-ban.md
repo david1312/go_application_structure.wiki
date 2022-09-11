@@ -49,6 +49,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [9. Toprank Motor](#9-toprank-motor)
 		- [10. Asset Image](#10-asset-image)
 		- [11. Tire Type](#11-tire-type)
+		- [12. Add Brand Motor](#12-add-brand-motor)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -540,6 +541,30 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
             "value": "TUBE LESS"
         }
     ]
+}
+```
+
+### 12. Add Brand Motor
+
+`POST {{url_api}}v1/merchant/transactions/update-status payload`
+
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| name | text | Yamaha | nama brand motor (mandatory) |
+| photos | file | test.png | single file (mandatory) max 1mb |
+
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
 }
 ```
 
