@@ -542,3 +542,30 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 ```
 
 ## D. Products Related
+
+### 1. Submit Outlet Rating
+
+`POST {{url_api}}v1/merchant/products/add payload :`
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| sku | text | 120/70-13AHM | sku / kode unik produk (mandatory) |
+| name | text | AHM 120/70-13 testing | nama produk (mandatory) |
+| brand_id | text | AHM | ngambil dari master data merk ban (mandatory)|
+| tire_type | text | 120/70-13 | ngambil dari master data ukuran ban (mandatory)|
+| price | text | 92000 | harga (mandatory)|
+| stock | text | 50 | stok barang (mandatory)|
+| description | text | ban ini buatan japan asli slurku | deskripsi produk (mandatory)|
+| photos | file | test.png | optional, can be multiple file |
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
