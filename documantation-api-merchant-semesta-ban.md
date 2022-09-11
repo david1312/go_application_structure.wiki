@@ -37,6 +37,21 @@ This document is intended as a guideline for Semesta Ban developers.
 	- [B. Merchant Related](#b-merchant-related)
 		- [1. Login](#1-login)
 		- [2. Merchant Profile](#2-merchant-profile)
+	- [C. Master Data Related](#c-master-data-related)
+		- [1. Merk Ban](#1-merk-ban)
+		- [2. Gender](#2-gender)
+		- [3. Outlet](#3-outlet)
+		- [4. Sort By](#4-sort-by)
+		- [5. Tire Size](#5-tire-size)
+		- [6. Motor Brand](#6-motor-brand)
+		- [7. Motor List By Brand](#7-motor-list-by-brand)
+		- [8. Payment Method](#8-payment-method)
+		- [9. Toprank Motor](#9-toprank-motor)
+		- [10. Asset Image](#10-asset-image)
+		- [11. Tire Type](#11-tire-type)
+	- [D. Products Related](#d-product-related)
+		- [1. Add Product](#1-add-product)
+		- [2. Delete Product](#2-delete-product)
 
 
 
@@ -144,3 +159,386 @@ System uses token authentication (Bearer in HTTP Header get data from login).
     }
 }
 ```
+
+
+## C. Master Data Related
+`(Notes : use anonymous token all for master data related endpoint)`
+
+### 1. Merk Ban
+
+`GET {{url_api}}v1/master-data/tire-brand success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/EfIOZn7qZD-000002",
+    "data": [
+        {
+            "id_merk": "AHM",
+            "merk": "AHM",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/ahm.png"
+        },
+        {
+            "id_merk": "FDR",
+            "merk": "FDR",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/fdr.png"
+        }
+    ]
+}
+```
+
+### 2. Gender
+
+`GET {{url_api}}v1/master-data/gender success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/EfIOZn7qZD-000003",
+    "data": [
+        {
+            "value": "Laki-laki"
+        },
+        {
+            "value": "Perempuan"
+        },
+        {
+            "value": "Yang Lain"
+        }
+    ]
+}
+```
+
+### 3. Outlet
+
+`GET {{url_api}}v1/master-data/outlet success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-36269/EfIOZn7qZD-000005",
+    "data": [
+        {
+            "id": 1,
+            "name": "Semesta Ban",
+            "address": "Jl Raya Kuningan Losari KM 39,5, Desa, Bojongnegara, Kabupaten Cirebon, Jawa Barat 45188",
+            "latitude": -6.890816,
+            "longitude": 108.752846,
+            "gmap_url": "https://goo.gl/maps/gEqkgKohXGhU8jXv8"
+        }
+    ]
+}
+```
+
+### 4. Sort By
+
+`GET {{url_api}}v1/master-data/sort-by success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/SDChlqmQwY-000076",
+    "data": [
+        {
+            "value": "latest",
+            "label": "Terbaru"
+        },
+        {
+            "value": "max_price",
+            "label": "Harga Tertinggi"
+        },
+        {
+            "value": "min_price",
+            "label": "Harga Terendah"
+        }
+    ]
+}
+```
+
+### 5. Tire Size
+
+`GET {{url_api}}v1/master-data/tire-size success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/SDChlqmQwY-000077",
+    "data": [
+        {
+            "ring_ban": "RING 10",
+            "list_ukuran": [
+                {
+                    "ukuran": "300-10"
+                },
+                {
+                    "ukuran": "350-10"
+                }
+            ]
+        },
+        {
+            "ring_ban": "RING 12",
+            "list_ukuran": [
+                {
+                    "ukuran": "110/90-12"
+                },
+                {
+                    "ukuran": "100/90-12"
+                }
+            ]
+        }
+    ]
+}
+```
+
+### 6. Motor Brand
+
+`GET {{url_api}}v1/master-data/motor-brand success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/tcjJG8Fggu-000016",
+    "data": [
+        {
+            "id": 1,
+            "nama": "Bajaj",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/bajaj.png"
+        },
+        {
+            "id": 2,
+            "nama": "Honda",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/honda.png"
+        },
+        {
+            "id": 3,
+            "nama": "Kawasaki",
+            "icon": "https://api.sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/merkban/kawasaki.png"
+        }
+    ]
+}
+```
+
+### 7. Motor List By Brand
+
+`GET {{url_api}}v1/master-data/motor-list-by-brand?id_brand_motor=? success response : `
+`note:`
+```
+id_brand_motor  fill this value with id brand motor from master data motor brand
+```
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/tcjJG8Fggu-000261",
+    "data": [
+        {
+            "kategori": "Motor Bebek",
+            "list_motor": [
+                {
+                    "id": 3,
+                    "nama": "Honda Blade",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 4,
+                    "nama": "Honda CS 1",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 5,
+                    "nama": "Honda Revo",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 6,
+                    "nama": "Honda Revo FIT",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 7,
+                    "nama": "Honda Revo X",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 8,
+                    "nama": "Honda Sonic 150",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 9,
+                    "nama": "Honda Supra GTR150",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 10,
+                    "nama": "Honda Supra X 125",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 11,
+                    "nama": "Honda Supra X 125 Helm-In",
+                    "icon": "default.png"
+                }
+            ]
+        },
+        {
+            "kategori": "Motor Matic",
+            "list_motor": [
+                {
+                    "id": 36,
+                    "nama": "Honda All New Scoopy",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 37,
+                    "nama": "Honda Beat Pop",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 38,
+                    "nama": "Honda Beat Sporty",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 39,
+                    "nama": "Honda Beat Street",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 40,
+                    "nama": "Honda Spacy",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 41,
+                    "nama": "Honda Vario 110",
+                    "icon": "default.png"
+                },
+                {
+                    "id": 42,
+                    "nama": "Honda Vario 125",
+                    "icon": "default.png"
+                }
+            ]
+        }
+    ]
+}
+```
+
+### 8. Payment Method
+
+`GET {{url_api}}v1/master-data/payment-method success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/sD64qP3ama-000003",
+    "data": [
+        {
+            "category": "Bayar Langsung",
+            "list_payment_method": [
+                {
+                    "id": "COD",
+                    "description": "Bayar Langsung di Outlet kami",
+                    "is_default": true,
+                    "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png"
+                }
+            ]
+        },
+        {
+            "category": "Transfer Bank",
+            "list_payment_method": [
+                {
+                    "id": "TF_BNI",
+                    "description": "Transfer Bank BNI",
+                    "is_default": false,
+                    "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/bni.png"
+                },
+                {
+                    "id": "TF_BCA",
+                    "description": "Transfer Bank BCA",
+                    "is_default": false,
+                    "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/bca.png"
+                }
+            ]
+        }
+    ]
+}
+```
+
+### 9. Toprank Motor
+
+`GET {{url_api}}v1/master-data/toprank-motor success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/iuPAcOQvVR-000001",
+    "data": [
+        {
+            "id": 38,
+            "nama": "Honda Beat Sporty",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-beat.png"
+        },
+        {
+            "id": 42,
+            "nama": "Honda Vario 125",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-vario-125.png"
+        },
+        {
+            "id": 68,
+            "nama": "Honda Vario 150",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-vario-150.png"
+        },
+        {
+            "id": 41,
+            "nama": "Honda Vario 110",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/honda-vario-125.png"
+        },
+        {
+            "id": 63,
+            "nama": "Yamaha Soul GT",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/yamaha-soul-gt.png"
+        }
+    ]
+}
+```
+
+### 10. Asset Image
+
+`GET {{url_api}}v1/master-data/asset-img success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/8ZGtwM9Fsu-000001",
+    "data": {
+        "promo_banner": {
+            "alt": "Promo Banner",
+            "img_url": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/banner-promo-agustus-2022.png"
+        }
+    }
+}
+```
+
+
+### 11. Tire Type
+
+`GET {{url_api}}v1/master-data/tire-type success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/GxeYUcFcaz-000003",
+    "data": [
+        {
+            "value": "TUBE TYPE"
+        },
+        {
+            "value": "TUBE LESS"
+        }
+    ]
+}
+```
+
+## D. Products Related
