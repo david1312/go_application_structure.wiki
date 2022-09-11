@@ -543,7 +543,7 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 
 ## D. Products Related
 
-### 1. Submit Outlet Rating
+### 1. Add Product
 
 `POST {{url_api}}v1/merchant/products/add payload :`
 ```
