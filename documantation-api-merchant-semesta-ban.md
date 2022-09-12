@@ -582,7 +582,7 @@ request body type : formdata
 | sku | text | 120/70-13AHM | sku / kode unik produk (mandatory) |
 | name | text | AHM 120/70-13 testing | nama produk (mandatory) |
 | brand_id | text | AHM | ngambil dari master data merk ban (mandatory)|
-| tire_type | text | TUBE TYPE| ngambil dari master data tire type = (mandatory)|
+| tire_type | text | TUBE TYPE| ngambil dari master data tire type (mandatory)|
 | size | text | 120/70-13 | ngambil dari master data ukuran ban (mandatory)|
 | price | text | 92000 | harga (mandatory)|
 | stock | text | 50 | stok barang (mandatory)|
