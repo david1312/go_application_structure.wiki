@@ -55,6 +55,8 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [2. Delete Product](#2-delete-product)
 	- [E. Transactions Related](#e-transactions-related)
 		- [1. Update Status Transaction](#1-update-status-transaction)
+		- [2. History Transaction](#2-history-transaction)
+		- [3. Transaction Detail](#3-transaction-detail)
 
 
 
@@ -648,5 +650,180 @@ mapping action transaction merchan
     "status": "ok",
     "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
     "data": "success"
+}
+```
+
+### 2. History Transaction
+
+`POST {{url_api}}v1/transactions/history : `
+
+```json
+{
+    "limit": 10, //for pagination if needed (default 1)
+    "page": 1 //  value of total data want to show per page (default 10)
+    "trans_status": [] //array of string value can multiple value get from enum (recommended store in contants) example : ["Menunggu Pembayaran", "Diproses"]
+    //here the enum list of trans_status : ["Menunggu Pembayaran", "Menunggu Dipasang", "Diproses", "Berhasil", "Selesai", "Pesanan Dibatalkan"]
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "ONMac-32204/Slyo7NwtbZ-000002",
+    "data": {
+        "info": {
+            "cur_page": 1,
+            "max_page": 4,
+            "limit": 2,
+            "total_record": 7
+        },
+        "data": [
+            {
+                "invoice_id": "INV-20220728-0005",
+                "status": "Menunggu Pembayaran",
+                "total_amount": 180840000,
+                "total_amount_formatted": "Rp180.840.000",
+                "payment_method_desc": "Bayar Langsung di Outlet kami",
+                "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
+                "payment_due": "29 July 2022 11:53", //tanggal jatuh tempo
+                "outlet_id": 1,
+                "outlet_name": "Semesta Ban",
+                "outlet_cs_number": "081217950269",
+                "created_at": "28 July 2022",
+                "list_product": [
+                    {
+                        "id": 1,
+                        "nama_barang": "IRC TL 2 100/70-17",
+                        "ukuran": "100/70-17",
+                        "qty": 2,
+                        "harga_satuan": 90000000,
+                        "harga_satuan_formatted": "Rp90.000.000",
+                        "harga_total": 180000000,
+                        "harga_total_formatted": "Rp180.000.000",
+                        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png",
+                        "jenis_ban": "TUBE TYPE"
+                    },
+                    {
+                        "id": 2,
+                        "nama_barang": "FDR GENZI TL 100/80-14",
+                        "ukuran": "100/80-14",
+                        "qty": 10,
+                        "harga_satuan": 84000,
+                        "harga_satuan_formatted": "Rp84.000",
+                        "harga_total": 840000,
+                        "harga_total_formatted": "Rp840.000",
+                        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png",
+                        "jenis_ban": "TUBE TYPE"
+                    }
+                ]
+            },
+            {
+                "invoice_id": "INV-20220713-0004",
+                "status": "Menunggu Pembayaran",
+                "total_amount": 180840000,
+                "total_amount_formatted": "Rp180.840.000",
+                "payment_method_desc": "Bayar Langsung di Outlet kami",
+                "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
+                "outlet_id": 1,
+                "outlet_name": "Semesta Ban",
+                "outlet_cs_number": "081217950269",
+                "payment_due": "28 July 2022 11:46",
+                "created_at": "13 July 2022",
+                "list_product": [
+                    {
+                        "id": 1,
+                        "nama_barang": "IRC TL 2 100/70-17",
+                        "ukuran": "100/70-17",
+                        "qty": 2,
+                        "harga_satuan": 90000000,
+                        "harga_satuan_formatted": "Rp90.000.000",
+                        "harga_total": 180000000,
+                        "harga_total_formatted": "Rp180.000.000",
+                        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png",
+                        "jenis_ban": "TUBE TYPE"
+                    },
+                    {
+                        "id": 2,
+                        "nama_barang": "FDR GENZI TL 100/80-14",
+                        "ukuran": "100/80-14",
+                        "qty": 10,
+                        "harga_satuan": 84000,
+                        "harga_satuan_formatted": "Rp84.000",
+                        "harga_total": 840000,
+                        "harga_total_formatted": "Rp840.000",
+                        "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+                        "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png",
+                        "jenis_ban": "TUBE TYPE"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+### 3. Transaction Detail
+
+`POST {{url_api}}v1/transactions/detail : `
+
+```json
+{
+    "invoice_id": "INV-20220713-0002"
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/9kdf7pKIjX-000001",
+    "data": {
+        "invoice_id": "INV-20220713-0002",
+        "banner_information": "",
+        "installation_time": "Sabtu, 16 July 2022, 13:00 WIB",
+        "outlet_name": "Semesta Ban",
+        "outlet_cs_number": "081217950269",
+        "outlet_address": "Jl Raya Kuningan Losari KM 39,5, Desa, Bojongnegara 45188, Ciledug, Cirebon",
+        "reschedule_time": "Sabtu, 16 July 2022, 13:15 WIB",
+        "is_enable_review": false,
+        "is_enable_reschedule": false,
+        "payment_method": "COD",
+        "payment_method_desc": "Bayar Langsung di Outlet kami",
+        "payment_method_icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/payment_method/cod.png",
+        "list_product": [
+            {
+                "id": 1,
+                "nama_barang": "IRC TL 2 100/70-17",
+                "ukuran": "100/70-17",
+                "qty": 2,
+                "harga_satuan": 90000000,
+                "harga_satuan_formatted": "Rp90.000.000",
+                "harga_total": 180000000,
+                "harga_total_formatted": "Rp180.000.000",
+                "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product1.png",
+                "jenis_ban": "TUBE TYPE"
+            },
+            {
+                "id": 2,
+                "nama_barang": "FDR GENZI TL 100/80-14",
+                "ukuran": "100/80-14",
+                "qty": 10,
+                "harga_satuan": 84000,
+                "harga_satuan_formatted": "Rp84.000",
+                "harga_total": 840000,
+                "harga_total_formatted": "Rp840.000",
+                "deskripsi": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget placerat sapien, vitae lobortis tellus. Duis ullamcorper maximus fringilla. Aenean imperdiet nec sem non venenatis. Curabitur a ullamcorper metus. Vestibulum aliquet feugiat ante, vel feugiat augue consequat sed. In egestas felis lacus, in rhoncus massa pulvinar at. Mauris nisl tellus, eleifend at arcu maximus, mattis rhoncus dui. In ac augue diam. Aenean dictum libero erat, nec tempor elit vulputate ac. Nunc mollis sem massa, non eleifend metus pretium eget. Nunc vitae arcu at lectus sodales laoreet. Phasellus tellus mauris, tristique ac purus pulvinar, ultrices egestas elit. Nullam fermentum varius viverra. Suspendisse scelerisque tristique nunc at semper.",
+                "display_image": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/product/product2.png",
+                "jenis_ban": "TUBE LESS"
+            }
+        ]
+    }
 }
 ```
