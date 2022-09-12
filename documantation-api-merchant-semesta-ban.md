@@ -60,7 +60,6 @@ This document is intended as a guideline for Semesta Ban developers.
 
 
 
-
 ## A. Authentication
 
 For Web Client related API (Part B, C, D & E), authentication is based on shared domain's cookie. When the cookies are
