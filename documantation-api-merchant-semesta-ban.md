@@ -546,7 +546,7 @@ id_brand_motor  fill this value with id brand motor from master data motor brand
 
 ### 12. Add Brand Motor
 
-`POST {{url_api}}v1/merchant/transactions/update-status payload`
+`POST {{url_api}}v1/merchant/master-data/brand-motor/add payload`
 
 ```
 request body type : formdata
