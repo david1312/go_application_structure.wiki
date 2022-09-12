@@ -654,7 +654,7 @@ mapping action transaction merchan
 
 ### 2. History Transaction
 
-`POST {{url_api}}v1/transactions/history : `
+`POST {{url_api}}v1/merchant/transactions/history : `
 
 ```json
 {
@@ -768,7 +768,7 @@ mapping action transaction merchan
 
 ### 3. Transaction Detail
 
-`POST {{url_api}}v1/transactions/detail : `
+`POST {{url_api}}v1/merchant/transactions/detail : `
 
 ```json
 {
