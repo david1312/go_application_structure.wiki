@@ -53,6 +53,10 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [13. Update Brand Motor](#13-update-brand-motor)
 		- [14. Update Image Brand Motor](#14-update-image-brand-motor)
 		- [15. Remove Brand Motor](#15-remove-brand-motor)
+		- [16. Add Tire Brand](#16-add-tire-brand)
+		- [17. Update Tire Brand](#17-update-tire-brand)
+		- [18. Update Image Tire Brand](#18-update-image-tire-brand)
+		- [19 Remove Tire Brand](#19-remove-tire-brand)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -559,7 +563,7 @@ request body type : formdata
 | Key | Type | Example | Notes | 
 | --- |--- | --- | --- |
 | name | text | Yamaha | nama brand motor (mandatory) |
-| photos | file | test.png | single file (mandatory) max 1mb |
+| icon | file | test.png | single file (mandatory) max 1mb |
 
 ```
 
@@ -602,7 +606,7 @@ request body type : formdata
 
 | Key | Type | Example | Notes | 
 | --- |--- | --- | --- |
-| name | text | 1 | id brand motor dapet dari master data brand motor (mandatory) |
+| id | text | 1 | id brand motor dapet dari master data brand motor (mandatory) |
 | icon | file | test.png | single file (mandatory) max 1mb |
 
 ```
@@ -623,6 +627,96 @@ request body type : formdata
 ```json
 {
     "id": 1
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 16. Add Tire Brand
+
+`POST {{url_api}}v1/merchant/master-data/tire-brand/add payload`
+
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| id | text | MC | id / kode unik untuk merk ban contohnya (mandatory) |
+| name | text | Michelin | nama merk ban contoh (mandatory) |
+| icon | file | test.png | single file (mandatory) max 1mb |
+| ranking | text | 99 | ranking / prioritas merk ban untuk urutan display produk dikatalog |
+
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 17. Update Tire Brand
+
+`POST {{url_api}}v1/merchant/master-data/tire-brand/update payload`
+
+```json
+{
+    "id": "MC",
+    "name": "Michelin xxx",
+    "ranking": 7
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 18. Update Image Tire Brand
+
+`POST {{url_api}}v1/merchant/master-data/tire-brand/update-image payload`
+
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| id | text | MC | id merk ban dapet dari master data tire brand (mandatory) |
+| icon | file | test.png | single file (mandatory) max 1mb |
+
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 19. Remove Tire Brand
+
+`POST {{url_api}}v1/merchant/master-data/tire-brand/delete payload`
+
+```json
+{
+    "id": "MC"
 }
 ```
 
