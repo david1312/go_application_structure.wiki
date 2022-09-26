@@ -592,6 +592,49 @@ request body type : formdata
 }
 ```
 
+### 14. Update Image Brand Motor
+
+`POST {{url_api}}v1/merchant/master-data/brand-motor/update-image payload`
+
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| name | text | 1 | id brand motor dapet dari master data brand motor (mandatory) |
+| icon | file | test.png | single file (mandatory) max 1mb |
+
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 15. Remove Brand Motor
+
+`POST {{url_api}}v1/merchant/master-data/brand-motor/delete payload`
+
+```json
+{
+    "id": 1
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
 ## D. Products Related
 
 ### 1. Add Product
