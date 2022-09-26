@@ -50,6 +50,9 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [10. Asset Image](#10-asset-image)
 		- [11. Tire Type](#11-tire-type)
 		- [12. Add Brand Motor](#12-add-brand-motor)
+		- [13. Update Brand Motor](#13-update-brand-motor)
+		- [14. Update Image Brand Motor](#14-update-image-brand-motor)
+		- [15. Remove Brand Motor](#15-remove-brand-motor)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -558,6 +561,26 @@ request body type : formdata
 | name | text | Yamaha | nama brand motor (mandatory) |
 | photos | file | test.png | single file (mandatory) max 1mb |
 
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 13. Update Brand Motor
+
+`POST {{url_api}}v1/merchant/master-data/brand-motor/update payload`
+
+```json
+{
+    "id": 1,
+    "name": "Bajaj bajuri"
+}
 ```
 
 `success response :`
