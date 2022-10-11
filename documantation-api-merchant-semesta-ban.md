@@ -60,6 +60,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [20. Category Motor Get List](#20-category-motor-get-list)
 		- [21. Motor Get List](#21-motor-get-list)
 		- [22. Motor Add](#22-motor-add)
+		- [23. Motor Update](#23-motor-update)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -833,6 +834,28 @@ request body type : formdata
 | id_category_motor | text | 1 | ambil id dari value master data category motor (mandatory) |
 | icon | file | test.png | single file (mandatory) max 1mb |
 
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 23. Motor Update
+
+`POST {{url_api}}v1/merchant/master-data/motor/update payload`
+
+```json
+{
+    "id": 144,
+    "name": "x xxx",
+    "id_brand_motor": 4,
+    "id_category_motor": 5
+}
 ```
 
 `success response :`
