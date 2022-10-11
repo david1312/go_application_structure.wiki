@@ -59,6 +59,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [19. Remove Tire Brand](#19-remove-tire-brand)
 		- [20. Category Motor Get List](#20-category-motor-get-list)
 		- [21. Motor Get List](#21-motor-get-list)
+		- [22. Motor Add](#22-motor-add)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -814,6 +815,32 @@ request body type : formdata
             }
         ]
     }
+}
+```
+
+### 22. Motor Add
+
+`POST {{url_api}}v1/merchant/master-data/motor/add payload`
+
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| name | text | Michelin | nama motor contoh (mandatory) |
+| id_brand_motor | text | 2 | ambil id dari value master data brand motor (mandatory) |
+| id_category_motor | text | 1 | ambil id dari value master data category motor (mandatory) |
+| icon | file | test.png | single file (mandatory) max 1mb |
+
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
 }
 ```
 
