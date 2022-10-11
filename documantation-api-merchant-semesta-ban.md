@@ -62,6 +62,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [22. Motor Add](#22-motor-add)
 		- [23. Motor Update](#23-motor-update)
 		- [24. Motor Update Image](#24-motor-update-image)
+		- [25. Motor Remove](#25-motor-remove)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -881,6 +882,25 @@ request body type : formdata
 | id | text | 1 | id motor dapet master data list motor (mandatory) |
 | icon | file | test.png | single file (mandatory) max 1mb |
 
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 25. Motor Remove
+
+`POST {{url_api}}v1/merchant/master-data/motor/delete payload`
+
+```json
+{
+    "id": 36
+}
 ```
 
 `success response :`
