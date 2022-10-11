@@ -56,7 +56,9 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [16. Add Tire Brand](#16-add-tire-brand)
 		- [17. Update Tire Brand](#17-update-tire-brand)
 		- [18. Update Image Tire Brand](#18-update-image-tire-brand)
-		- [19 Remove Tire Brand](#19-remove-tire-brand)
+		- [19. Remove Tire Brand](#19-remove-tire-brand)
+		- [20. Category Motor : List](#20-category-motor-:-list)
+		- [21. Motor : List](#21-motor-:-list)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -726,6 +728,92 @@ request body type : formdata
     "status": "ok",
     "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
     "data": "success"
+}
+```
+### 20. Category Motor : List
+
+`GET {{url_api}}v1/merchant/master-data/category-motor response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/OCt7YAoETp-000001",
+    "data": [
+        {
+            "id": 1,
+            "name": "Motor Bebek",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/motor-bebek.png"
+        },
+        {
+            "id": 2,
+            "name": "Motor Matic",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/motor-matic.png"
+        },
+        {
+            "id": 3,
+            "name": "Motor Matic >125",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/motor-matic-125.png"
+        },
+        {
+            "id": 4,
+            "name": "Motor Sport",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/motor-sport.png"
+        },
+        {
+            "id": 5,
+            "name": "Motor Trail",
+            "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/motor-trail.png"
+        }
+    ]
+}
+```
+
+
+### 21. Motor : List
+
+`POST {{url_api}}v1/merchant/master-data/motor`
+
+`request payload:`
+```json
+{
+    "name": "", //example "honda"
+    "id_brand_motor": 2, //isi value 0 jika gapake filter value ambil dari master data list brand motor
+    "id_category_motor": 1, // isi value 0 jika gapake filter value ambil dari master data list category motor
+    "limit": 10, //for pagination if needed (default 10)
+    "page": 1 //  value of total data want to show per page (default 10)
+}
+```
+
+`success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/uXgm17qhY9-000003",
+    "data": {
+        "info": {
+            "cur_page": 1,
+            "max_page": 19,
+            "limit": 2,
+            "total_record": 38
+        },
+        "data": [
+            {
+                "id": 36,
+                "name": "Honda All New Scoopy",
+                "brand_motor": "Honda",
+                "category_motor": "Motor Matic",
+                "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/default.png"
+            },
+            {
+                "id": 37,
+                "name": "Honda Beat Pop",
+                "brand_motor": "Honda",
+                "category_motor": "Motor Matic",
+                "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/default.png"
+            }
+        ]
+    }
 }
 ```
 
