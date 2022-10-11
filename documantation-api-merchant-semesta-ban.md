@@ -868,7 +868,7 @@ request body type : formdata
 }
 ```
 
-### 14. Update Image Brand Motor
+### 24. Motor Update Image
 
 `POST {{url_api}}v1/merchant/master-data/motor/update-image payload`
 
