@@ -57,8 +57,8 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [17. Update Tire Brand](#17-update-tire-brand)
 		- [18. Update Image Tire Brand](#18-update-image-tire-brand)
 		- [19. Remove Tire Brand](#19-remove-tire-brand)
-		- [20. Category Motor : List](#20-category-motor-:-list)
-		- [21. Motor : List](#21-motor-:-list)
+		- [20. Category Motor Get List](#20-category-motor-get-list)
+		- [21. Motor Get List](#21-motor-get-list)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -730,7 +730,7 @@ request body type : formdata
     "data": "success"
 }
 ```
-### 20. Category Motor : List
+### 20. Category Motor Get List
 
 `GET {{url_api}}v1/merchant/master-data/category-motor response : `
 
@@ -769,7 +769,7 @@ request body type : formdata
 ```
 
 
-### 21. Motor : List
+### 21. Motor Get List
 
 `POST {{url_api}}v1/merchant/master-data/motor`
 
