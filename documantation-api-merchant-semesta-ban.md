@@ -793,7 +793,7 @@ request body type : formdata
 ```json
 {
     "status": "ok",
-    "request_id": "Davids-MacBook-Air.local/uXgm17qhY9-000003",
+    "request_id": "zelda.id.domainesia.com/cH2giW8PoG-000003",
     "data": {
         "info": {
             "cur_page": 1,
@@ -805,14 +805,18 @@ request body type : formdata
             {
                 "id": 36,
                 "name": "Honda All New Scoopy",
+                "id_brand_motor": 2,
                 "brand_motor": "Honda",
+                "id_category_motor": 4,
                 "category_motor": "Motor Matic",
                 "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/default.png"
             },
             {
                 "id": 37,
                 "name": "Honda Beat Pop",
+                "id_brand_motor": 1,
                 "brand_motor": "Honda",
+                "id_category_motor": 2,
                 "category_motor": "Motor Matic",
                 "icon": "https://sunmorisemestaban.com/b6350926-8a8a-49ac-ab44-b52fd01fd2bb/motor/default.png"
             }
