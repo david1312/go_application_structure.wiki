@@ -67,6 +67,8 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
 		- [3. Update Product](#3-update-product)
+		- [4. Product Image Add](#4-product-image-add)
+		- [5. Product Image Delete](#5-product-image-delete)
 	- [E. Transactions Related](#e-transactions-related)
 		- [1. Update Status Transaction](#1-update-status-transaction)
 		- [2. History Transaction](#2-history-transaction)
@@ -980,6 +982,25 @@ request body type : formdata
     "price": 10000,
     "stock": 90,
     "description": "ban andalan dari planet mars"
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 5. Product Image Delete
+
+`POST {{url_api}}v1/merchant/products/images-delete payload`
+
+```json
+{
+    "id": 37 // ini id image dapetnya dari product detail jadi menu hapus imagenya di halaman detail produk mungkin di gambarnya dikasih hover / tombol buat delete imagenya
 }
 ```
 
