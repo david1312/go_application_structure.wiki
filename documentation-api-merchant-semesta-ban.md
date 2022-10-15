@@ -1021,7 +1021,7 @@ request body type : formdata
 
 ```json
 {
-    "id": 37 // ini id image dapetnya dari product detail jadi menu hapus imagenya di halaman detail produk mungkin di gambarnya dikasih hover / tombol buat delete imagenya
+    "id": 37 // ini id image dapetnya dari product detail field image_list tergantung foto yang dipilih untuk didelete. Jadi menu hapus imagenya di halaman detail produk mungkin di gambarnya dikasih hover / tombol buat delete imagenya
 }
 ```
 
