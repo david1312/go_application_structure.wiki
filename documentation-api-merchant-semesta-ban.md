@@ -1035,7 +1035,7 @@ request body type : formdata
 }
 ```
 
-### 4. Product Image Add
+### 6. Product Image Update
 
 `POST {{url_api}}v1/merchant/products/images-update payload :`
 ```
