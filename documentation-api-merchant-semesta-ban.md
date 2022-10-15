@@ -994,6 +994,27 @@ request body type : formdata
 }
 ```
 
+### 4. Product Image Add
+
+`POST {{url_api}}v1/merchant/products/images-add payload :`
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| id | text | 1| id produk (mandatory) |
+| photos | file | test.png | (mandatory) can be multiple file |
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
 ### 5. Product Image Delete
 
 `POST {{url_api}}v1/merchant/products/images-delete payload`
