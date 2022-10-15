@@ -66,6 +66,7 @@ This document is intended as a guideline for Semesta Ban developers.
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
+		- [3. Update Product](#3-update-product)
 	- [E. Transactions Related](#e-transactions-related)
 		- [1. Update Status Transaction](#1-update-status-transaction)
 		- [2. History Transaction](#2-history-transaction)
@@ -953,6 +954,32 @@ request body type : formdata
 ```json
 {
     "id": 1
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 3. Update Product
+
+`POST {{url_api}}v1/merchant/products/update payload`
+
+```json
+{
+    "id": 28,
+    "name": "nama ban diedit",
+    "id_tire_brand": "IRC", // lov tire brand
+    "tire_type": "TUBE LESS",
+    "size": "80/80-14", 
+    "price": 10000,
+    "stock": 90,
+    "description": "ban andalan dari planet mars"
 }
 ```
 
