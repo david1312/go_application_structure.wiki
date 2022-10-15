@@ -69,6 +69,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [3. Update Product](#3-update-product)
 		- [4. Product Image Add](#4-product-image-add)
 		- [5. Product Image Delete](#5-product-image-delete)
+		- [6. Product Image Update](#6-product-image-update)
 	- [E. Transactions Related](#e-transactions-related)
 		- [1. Update Status Transaction](#1-update-status-transaction)
 		- [2. History Transaction](#2-history-transaction)
@@ -1024,6 +1025,27 @@ request body type : formdata
     "id": 37 // ini id image dapetnya dari product detail field image_list tergantung foto yang dipilih untuk didelete. Jadi menu hapus imagenya di halaman detail produk mungkin di gambarnya dikasih hover / tombol buat delete imagenya
 }
 ```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 4. Product Image Add
+
+`POST {{url_api}}v1/merchant/products/images-update payload :`
+```
+request body type : formdata
+```
+
+| Key | Type | Example | Notes | 
+| --- |--- | --- | --- |
+| id_image | text | 1| id image dapetnya dari product detail di field image list tergantung image mana yang mau diupdate / dipilih (mandatory) |
+| photo | file | test.png | (mandatory) single file |
 
 `success response :`
 ```json
