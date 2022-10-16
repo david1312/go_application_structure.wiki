@@ -1045,7 +1045,7 @@ request body type : formdata
 | Key | Type | Example | Notes | 
 | --- |--- | --- | --- |
 | id_image | text | 1| id image dapetnya dari product detail di field image list tergantung image mana yang mau diupdate / dipilih (mandatory) |
-| photo | file | test.png | (mandatory) single file |
+| icon | file | test.png | (mandatory) single file |
 
 `success response :`
 ```json
