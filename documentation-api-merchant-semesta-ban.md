@@ -63,6 +63,9 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [23. Motor Update](#23-motor-update)
 		- [24. Motor Update Image](#24-motor-update-image)
 		- [25. Motor Remove](#25-motor-remove)
+		- [26. Tire Size Raw](#26-tire-size-raw)
+		- [27. Tire Size Add](#27-tire-size-add)
+		- [28. Tire Size Remove](#28-tire-size-remove)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -908,6 +911,67 @@ request body type : formdata
 ```json
 {
     "id": 36
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 26. Tire Size Raw
+
+`GET {{url_api}}v1/master-data/tire-size-raw success response : `
+
+```json
+{
+    "status": "ok",
+    "request_id": "Davids-MacBook-Air.local/HHoVhnsxe7-000001",
+    "data": [
+        {
+            "value": "100/70"
+        },
+        {
+            "value": "100/80"
+        },
+        {
+            "value": "100/90"
+        }
+    ]
+}
+```
+
+### 27. Tire Size Add
+
+`POST {{url_api}}v1/merchant/master-data/tire-size/add payload`
+
+```json
+{
+    "tire_ring": "Ring 10",
+    "tire_size": "100/70" //ambilnya dari lov tire-size-raw ya slur
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 28. Tire Size Remove
+
+`POST {{url_api}}v1/merchant/master-data/tire-size/delete payload`
+
+```json
+{
+    "id": "100/70-10" //ambil dari lov tire-size biasa dari field ukuran
 }
 ```
 
