@@ -66,6 +66,7 @@ This document is intended as a guideline for Semesta Ban developers.
 		- [26. Tire Size Raw](#26-tire-size-raw)
 		- [27. Tire Size Add](#27-tire-size-add)
 		- [28. Tire Size Remove](#28-tire-size-remove)
+		- [29. Tire Ring Add](#29-tire-ring-add)
 	- [D. Products Related](#d-product-related)
 		- [1. Add Product](#1-add-product)
 		- [2. Delete Product](#2-delete-product)
@@ -972,6 +973,25 @@ request body type : formdata
 ```json
 {
     "id": "100/70-10" //ambil dari lov tire-size biasa dari field ukuran
+}
+```
+
+`success response :`
+```json
+{
+    "status": "ok",
+    "request_id": "zelda.id.domainesia.com/Y8lYPJ5xQ4-000944",
+    "data": "success"
+}
+```
+
+### 29. Tire Ring Add
+
+`POST {{url_api}}v1/merchant/master-data/tire-ring/add payload`
+
+```json
+{
+    "size_ring": 22
 }
 ```
 
