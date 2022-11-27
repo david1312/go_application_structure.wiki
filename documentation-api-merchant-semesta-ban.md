@@ -1020,6 +1020,7 @@ request body type : formdata
 | brand_id | text | AHM | ngambil dari master data merk ban (mandatory)|
 | tire_type | text | TUBE TYPE| ngambil dari master data tire type (mandatory)|
 | size | text | 120/70-13 | ngambil dari master data ukuran ban (mandatory)|
+| strike_price | text | 92000 | harga (mandatory)|
 | price | text | 92000 | harga (mandatory)|
 | stock | text | 50 | stok barang (mandatory)|
 | description | text | ban ini buatan japan asli slurku | deskripsi produk (mandatory)|
@@ -1064,7 +1065,8 @@ request body type : formdata
     "id_tire_brand": "IRC", // lov tire brand
     "tire_type": "TUBE LESS",
     "size": "80/80-14", 
-    "price": 10000,
+    "strike_price": 120000,
+    "price": 110000,
     "stock": 90,
     "description": "ban andalan dari planet mars"
 }
